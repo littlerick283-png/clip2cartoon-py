@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+bin/
+assets/
+drafts/
+my_variants/
+*.lock
+.installed
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.zip
+*.skill

@@ -1,0 +1,910 @@
+{
+ "preset": "gorilla_mask",
+ "name": "gorilla_disco",
+ "glasses": "shades",
+ "glasses_color": "#1a1a1a",
+ "outfit": "robe",
+ "outfit_color": "#3a5fa8",
+ "outfit_pattern": "rainbow",
+ "robe_inner": "#151515",
+ "extras": [
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -80.47044359204322,
+    -184.29233239526476
+   ],
+   "size": [
+    79.24887916370199,
+    79.24887916370199
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -97.53169338075438,
+    -191.951538252163
+   ],
+   "size": [
+    70.32919978887185,
+    70.32919978887185
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -81.41157663043234,
+    -161.25070462325286
+   ],
+   "size": [
+    94.89112088776157,
+    94.89112088776157
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -93.8028509676777,
+    -156.20590132756791
+   ],
+   "size": [
+    79.92836442572403,
+    79.92836442572403
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -80.20456823657355,
+    -134.57404197835382
+   ],
+   "size": [
+    93.14588679432518,
+    93.14588679432518
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -102.61508167286557,
+    -126.25741639408652
+   ],
+   "size": [
+    71.60078595567494,
+    71.60078595567494
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -83.25577701869135,
+    -108.503811976484
+   ],
+   "size": [
+    91.63818092447364,
+    91.63818092447364
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -96.16897868833134,
+    -94.27749408736076
+   ],
+   "size": [
+    79.69021464029876,
+    79.69021464029876
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -87.37838977603273,
+    -68.18545966423635
+   ],
+   "size": [
+    81.11552640126902,
+    81.11552640126902
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -108.67013305487383,
+    -79.44073104430596
+   ],
+   "size": [
+    73.39922150501673,
+    73.39922150501673
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -81.35117392600421,
+    -42.247340269546285
+   ],
+   "size": [
+    89.47431464244579,
+    89.47431464244579
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -88.53053455292203,
+    -39.66436608006164
+   ],
+   "size": [
+    84.35056838223906,
+    84.35056838223906
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -95.70707889068875,
+    -10.532771666435599
+   ],
+   "size": [
+    87.04955341587416,
+    87.04955341587416
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -107.68162492145726,
+    -9.144165682098958
+   ],
+   "size": [
+    86.78183855406296,
+    86.78183855406296
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -100.73909829458633,
+    8.2222446161071
+   ],
+   "size": [
+    83.54414856148809,
+    83.54414856148809
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -101.40794888766476,
+    6.377999738809573
+   ],
+   "size": [
+    90.79019825683386,
+    90.79019825683386
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -82.53812832739303,
+    32.01536923432367
+   ],
+   "size": [
+    91.348562210567,
+    91.348562210567
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -73.89479609682805,
+    43.80952514012003
+   ],
+   "size": [
+    80.26154568364773,
+    80.26154568364773
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -70.88551557757864,
+    65.83426818475627
+   ],
+   "size": [
+    80.37993261083346,
+    80.37993261083346
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -71.94436268969991,
+    68.83252045650895
+   ],
+   "size": [
+    71.1235060874009,
+    71.1235060874009
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -94.23746340542908,
+    101.75011741884181
+   ],
+   "size": [
+    76.97683738645546,
+    76.97683738645546
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -113.93439359653416,
+    91.95472085562142
+   ],
+   "size": [
+    71.9242676176353,
+    71.9242676176353
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -111.751401697732,
+    130.54285853003694
+   ],
+   "size": [
+    77.29030996756016,
+    77.29030996756016
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -76.87275560459685,
+    115.67897319553927
+   ],
+   "size": [
+    91.69447584819306,
+    91.69447584819306
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -85.8486499650852,
+    145.21321676929708
+   ],
+   "size": [
+    91.54268405917831,
+    91.54268405917831
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -90.25802384521981,
+    151.32116775348103
+   ],
+   "size": [
+    86.09721795969317,
+    86.09721795969317
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -97.28554995959152,
+    186.0499400867834
+   ],
+   "size": [
+    82.6756703986415,
+    82.6756703986415
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -97.90877803931903,
+    182.44994214029737
+   ],
+   "size": [
+    93.41089757179597,
+    93.41089757179597
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -113.02308192373995,
+    207.3380366924993
+   ],
+   "size": [
+    83.71076169217156,
+    83.71076169217156
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -104.68944449923377,
+    214.79929489850582
+   ],
+   "size": [
+    77.87190981582792,
+    77.87190981582792
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -97.0951094174753,
+    237.11488856473784
+   ],
+   "size": [
+    71.50201276569308,
+    71.50201276569308
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    -90.51501890665514,
+    237.86850236860974
+   ],
+   "size": [
+    78.81442457602618,
+    78.81442457602618
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    102.47350872708951,
+    -192.64508049614705
+   ],
+   "size": [
+    71.51442009114493,
+    71.51442009114493
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    112.38544553699532,
+    -188.98204354906449
+   ],
+   "size": [
+    81.40780324090949,
+    81.40780324090949
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    77.80652493248897,
+    -162.03606327621094
+   ],
+   "size": [
+    88.9526782127384,
+    88.9526782127384
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    83.21777482808594,
+    -158.96543453873733
+   ],
+   "size": [
+    89.30683531110303,
+    89.30683531110303
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    112.74047804659122,
+    -126.0602743941339
+   ],
+   "size": [
+    73.28551946394457,
+    73.28551946394457
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    98.7638244581784,
+    -132.68994984165488
+   ],
+   "size": [
+    78.19466080281778,
+    78.19466080281778
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    98.57971562977822,
+    -107.44764171816806
+   ],
+   "size": [
+    85.01810333169362,
+    85.01810333169362
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    99.69680548217677,
+    -105.408634133526
+   ],
+   "size": [
+    90.24412487736627,
+    90.24412487736627
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    73.51772688936629,
+    -69.1268818795404
+   ],
+   "size": [
+    75.45049326213044,
+    75.45049326213044
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    81.90639476404506,
+    -68.40788899410732
+   ],
+   "size": [
+    70.84772287488498,
+    70.84772287488498
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    83.86619934065787,
+    -39.6207198097138
+   ],
+   "size": [
+    84.3708821728055,
+    84.3708821728055
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    84.96482535837562,
+    -39.75285689330849
+   ],
+   "size": [
+    72.13835068163608,
+    72.13835068163608
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    95.93715305407585,
+    -18.25964173174585
+   ],
+   "size": [
+    82.9599405068647,
+    82.9599405068647
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    90.44771500855377,
+    -14.853129456412114
+   ],
+   "size": [
+    77.25996893267542,
+    77.25996893267542
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    71.56394747277308,
+    9.61225010824178
+   ],
+   "size": [
+    74.98927645472098,
+    74.98927645472098
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    111.50378478044078,
+    17.079652026016767
+   ],
+   "size": [
+    94.67284137571988,
+    94.67284137571988
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    94.59034599220075,
+    46.772149077341226
+   ],
+   "size": [
+    87.93146770858965,
+    87.93146770858965
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    102.80301240156244,
+    44.38717886845832
+   ],
+   "size": [
+    86.57468001321226,
+    86.57468001321226
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    93.92988615488278,
+    73.23526575892762
+   ],
+   "size": [
+    91.53827810065218,
+    91.53827810065218
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    75.27983820176453,
+    62.91254306376896
+   ],
+   "size": [
+    70.87861230664129,
+    70.87861230664129
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    109.44895525929815,
+    101.39479737638077
+   ],
+   "size": [
+    84.42383510048629,
+    84.42383510048629
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    91.16610450143459,
+    88.93302299640436
+   ],
+   "size": [
+    82.5796789862007,
+    82.5796789862007
+   ],
+   "color": "#ff8cc6",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    99.16742858941244,
+    123.3994261666532
+   ],
+   "size": [
+    80.34376119323943,
+    80.34376119323943
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    85.01951692639179,
+    119.0395975079525
+   ],
+   "size": [
+    91.54161791149167,
+    91.54161791149167
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    105.70826216356683,
+    143.98189000509282
+   ],
+   "size": [
+    75.52007932166265,
+    75.52007932166265
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    93.5240297843222,
+    156.06897355547076
+   ],
+   "size": [
+    74.2825565188111,
+    74.2825565188111
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    110.5577264960398,
+    183.8968166266066
+   ],
+   "size": [
+    90.58746906383952,
+    90.58746906383952
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    91.4500590835416,
+    180.13432489187176
+   ],
+   "size": [
+    80.00693907028658,
+    80.00693907028658
+   ],
+   "color": "#ff5aa8",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    80.92338037355087,
+    208.88942557898358
+   ],
+   "size": [
+    82.99180061053187,
+    82.99180061053187
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    90.80760057432286,
+    211.42396257156443
+   ],
+   "size": [
+    70.04521624315947,
+    70.04521624315947
+   ],
+   "color": "#ff6fb5",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    104.11080281124998,
+    227.7389576583655
+   ],
+   "size": [
+    71.24583264224542,
+    71.24583264224542
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "chest",
+   "offset": [
+    112.88647137174374,
+    240.67118295582762
+   ],
+   "size": [
+    72.15320019338364,
+    72.15320019338364
+   ],
+   "color": "#ffa0d0",
+   "outline": false
+  }
+ ],
+ "background": "suburb",
+ "sleeve_color": "#6a3fa8"
+}

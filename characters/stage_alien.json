@@ -1,0 +1,63 @@
+{
+ "name": "stage_alien",
+ "head": "alien",
+ "skin": "#9c9ea2",
+ "hat": "beanie",
+ "hat_color": "#3c3c44",
+ "hat_accent": "#4a4a52",
+ "pompom": false,
+ "outfit": "tshirt",
+ "outfit_color": "#34343c",
+ "chain": true,
+ "chain_color": "#d8b040",
+ "pendant": "",
+ "build": 0.9,
+ "extras": [
+  {
+   "shape": "text",
+   "anchor": "chest",
+   "offset": [
+    0,
+    10
+   ],
+   "size": [
+    0,
+    40
+   ],
+   "text": "MONEY FACE",
+   "color": "#e8d8b0",
+   "outline": false
+  },
+  {
+   "shape": "box",
+   "anchor": "chest",
+   "offset": [
+    0,
+    75
+   ],
+   "size": [
+    150,
+    70
+   ],
+   "color": "#c8a848",
+   "radius": 8
+  },
+  {
+   "shape": "text",
+   "anchor": "chest",
+   "offset": [
+    0,
+    75
+   ],
+   "size": [
+    0,
+    40
+   ],
+   "text": "MAFIA",
+   "color": "#141416",
+   "outline": false
+  }
+ ],
+ "background": "stage",
+ "pendant_shape": "none"
+}

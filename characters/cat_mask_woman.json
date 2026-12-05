@@ -1,0 +1,86 @@
+{
+ "name": "cat_mask_woman",
+ "face": "oval",
+ "skin": "#8a5a40",
+ "hair": "long",
+ "hair_color": "#141012",
+ "brow_color": "#141012",
+ "lashes": true,
+ "lips": "full",
+ "lip_color": "#5a2430",
+ "ears": "none",
+ "rest_mouth": "smirk",
+ "outfit": "tshirt",
+ "outfit_color": "#18181c",
+ "sleeve_color": "#18181c",
+ "jacket": "open",
+ "jacket_color": "#222226",
+ "extras": [
+  {
+   "shape": "box",
+   "anchor": "forehead",
+   "offset": [
+    0,
+    80
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "color": "#121214",
+   "radius": 40,
+   "outline": false
+  },
+  {
+   "shape": "polygon",
+   "anchor": "head_top",
+   "offset": [
+    -110,
+    30
+   ],
+   "points": [
+    [
+     -50,
+     40
+    ],
+    [
+     10,
+     -90
+    ],
+    [
+     60,
+     40
+    ]
+   ],
+   "color": "#121214",
+   "outline": true,
+   "layer": "top"
+  },
+  {
+   "shape": "polygon",
+   "anchor": "head_top",
+   "offset": [
+    110,
+    30
+   ],
+   "points": [
+    [
+     -60,
+     40
+    ],
+    [
+     -10,
+     -90
+    ],
+    [
+     50,
+     40
+    ]
+   ],
+   "color": "#121214",
+   "outline": true,
+   "layer": "top"
+  }
+ ],
+ "background": "bar"
+}

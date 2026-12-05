@@ -1,0 +1,15 @@
+# From the camera cuts (close-up = speaker). Fix any line and re-render.
+0:00   kid
+0:03.5 villain
+0:09.6 kid
+0:13.5 mentor
+0:29   kid
+0:37   elder
+0:47   villain
+0:53   elder
+0:58   kid
+1:01   elder
+1:05   kid
+1:08   villain
+1:23   mentor
+1:25   villain

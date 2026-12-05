@@ -1,0 +1,10 @@
+{
+ "preset": "alien_cowboy",
+ "name": "alien_exec",
+ "hat": "none",
+ "pin": false,
+ "outfit_color": "#2e2f33",
+ "shirt_color": "#ecebe6",
+ "tie_color": "#3a3c42",
+ "background": "executive"
+}

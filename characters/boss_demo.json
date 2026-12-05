@@ -1,0 +1,98 @@
+{
+ "preset": "storyteller_gray",
+ "name": "boss_demo",
+ "extras": [
+  {
+   "shape": "polygon",
+   "anchor": "cheek_right",
+   "offset": [
+    -10,
+    -8
+   ],
+   "points": [
+    [
+     0,
+     -14
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     0,
+     14
+    ],
+    [
+     -9,
+     6
+    ]
+   ],
+   "color": "#1c2a44",
+   "outline": false
+  },
+  {
+   "shape": "line",
+   "anchor": "forehead",
+   "offset": [
+    -60,
+    10
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     40,
+     -12
+    ]
+   ],
+   "color": "#a05a48",
+   "width": 5
+  },
+  {
+   "shape": "box",
+   "anchor": "chest_left",
+   "size": [
+    120,
+    70
+   ],
+   "color": "#c8a040",
+   "radius": 10
+  },
+  {
+   "shape": "text",
+   "anchor": "chest_left",
+   "size": [
+    0,
+    40
+   ],
+   "text": "BOSS",
+   "color": "#2a1e14",
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "ear_left",
+   "offset": [
+    -6,
+    40
+   ],
+   "size": [
+    22,
+    22
+   ],
+   "color": "#d9b44a"
+  },
+  {
+   "shape": "star",
+   "anchor": "arm_right",
+   "size": [
+    60,
+    60
+   ],
+   "color": "#2c3a6a",
+   "outline": false
+  }
+ ]
+}

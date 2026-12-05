@@ -1,0 +1,57 @@
+CARTOON MAKER
+
+0. You need Python 3.10 or newer (free): https://www.python.org/downloads/
+   In the installer, tick "Add python.exe to PATH", then click Install Now.
+   (Already have Python? Skip this. The launcher finds it by itself, including the "py" launcher.)
+
+1. Double-click "Cartoon Maker.bat".
+   (If Windows says "Windows protected your PC", click "More info" then "Run anyway".)
+   The first time, it installs what it needs. That takes a couple of minutes, once.
+
+2. In the window that opens:
+   - Voice clip: click Browse and pick your audio or video file
+   - Character: pick one from the list (a preview picture shows up)
+   - Shape: Landscape for YouTube, Vertical for TikTok / Reels / Shorts
+   - Mood: Normal, or "Fired up" for shouty clips, and so on
+   - Click "Make video"
+
+3. Wait. The video opens by itself when it's done, and it's saved next to your clip
+   as  yourclip_cartoon.mp4
+   The very first video takes a few extra minutes (it downloads its lip-sync tool).
+
+Keep the black window open while it works; it closes when you close Cartoon Maker.
+
+NEW OPTIONS IN THE WINDOW
+- Face shape: give any character a different face (oval, square jaw, long, wide, heart, jowly).
+- Music video: the character nods to the beat (needs Install Extras).
+- Fast mode: smaller 720p video, about twice as quick. Good for slower PCs.
+- Analyze clip: finds the camera cuts, the people and who talks (needs Install Extras).
+
+CAPTIONS
+Captions appear when the clip has built-in subtitles, or when you add a script:
+a .txt file with the exact words (same name as the clip, or pick it under "Script").
+In the script you can add moods: [happy] [laugh] [angry] [surprised] [sad] [smug]
+[scared] [confused] [disgusted] [sleepy] [neutral]
+Example:  [angry] You took my hat! [sad] I loved that hat.
+
+YOUR OWN CHARACTER
+Edit character.json in Notepad, e.g. {"preset": "alien_cowboy", "hat": "tophat"}
+and pick "My custom character" in the list. All options: characters\README.md
+
+OPTIONAL EXTRAS (face tracking, camera cuts, music beats)
+Double-click "Install Extras.bat" once. It adds the tools that work out who is talking in
+multi-person clips and make characters nod to the beat in music videos. If some of them don't
+install (usually because your Python is very new), everything else still works.
+
+MORE THAN ONE PERSON TALKING (interviews, skits)
+Those use scene files; for now, ask Claude to set those up for you.
+
+ALSO WORKS: drag a clip straight onto "Cartoon Maker.bat" to use your last settings
+from character.json without the window.
+
+IF IT SAYS PYTHON WAS NOT FOUND
+Install Python from the link in step 0 (tick "Add python.exe to PATH"), then try again.
+If Windows opens the Microsoft Store instead: Settings > Apps > Advanced app settings >
+App execution aliases, and turn OFF the two "python" entries. Then try again.
+
+If something goes wrong, copy the text in the window (or the black window) and send it to Claude.

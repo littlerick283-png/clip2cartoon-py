@@ -1,0 +1,248 @@
+{
+ "name": "peanut_streamer",
+ "canvas": "1080x1920",
+ "face": "peanut",
+ "skin": "#e2b45e",
+ "hair": "none",
+ "ears": "none",
+ "nose": "none",
+ "brow_color": "#8a5a24",
+ "eye_color": "#3a2a1a",
+ "glasses": "round",
+ "glasses_color": "#8a6a3a",
+ "lips": "full",
+ "lip_color": "#e84a8a",
+ "rest_mouth": "smirk",
+ "outfit": "tshirt",
+ "outfit_color": "#7a1c2c",
+ "sleeve_color": "#5a6a8a",
+ "jacket": "open",
+ "jacket_color": "#5a6a8a",
+ "extras": [
+  {
+   "shape": "ellipse",
+   "anchor": "forehead",
+   "offset": [
+    -8,
+    -41
+   ],
+   "size": [
+    20,
+    14
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "forehead",
+   "offset": [
+    -78,
+    -51
+   ],
+   "size": [
+    22,
+    9
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "forehead",
+   "offset": [
+    3,
+    14
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "forehead",
+   "offset": [
+    -36,
+    -56
+   ],
+   "size": [
+    15,
+    12
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_left",
+   "offset": [
+    -4,
+    48
+   ],
+   "size": [
+    17,
+    9
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_left",
+   "offset": [
+    5,
+    94
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_left",
+   "offset": [
+    -23,
+    68
+   ],
+   "size": [
+    14,
+    13
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_left",
+   "offset": [
+    7,
+    90
+   ],
+   "size": [
+    14,
+    10
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_right",
+   "offset": [
+    -28,
+    57
+   ],
+   "size": [
+    18,
+    12
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_right",
+   "offset": [
+    -21,
+    109
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_right",
+   "offset": [
+    -11,
+    63
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "cheek_right",
+   "offset": [
+    6,
+    64
+   ],
+   "size": [
+    19,
+    9
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "chin",
+   "offset": [
+    50,
+    5
+   ],
+   "size": [
+    15,
+    13
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "chin",
+   "offset": [
+    -75,
+    -1
+   ],
+   "size": [
+    17,
+    12
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "chin",
+   "offset": [
+    84,
+    -6
+   ],
+   "size": [
+    20,
+    11
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "chin",
+   "offset": [
+    29,
+    -3
+   ],
+   "size": [
+    21,
+    11
+   ],
+   "color": "#c08a3a",
+   "outline": false
+  }
+ ],
+ "background": "bedroom"
+}

@@ -1,0 +1,10 @@
+{
+ "name": "hero",
+ "head": "round",
+ "skin": "#ffd6aa",
+ "hair": "short",
+ "hair_color": "#5a3723",
+ "outfit": "tshirt",
+ "outfit_color": "#4682dc",
+ "background": "studio"
+}

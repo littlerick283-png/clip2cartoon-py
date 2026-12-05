@@ -1,0 +1,75 @@
+{
+ "canvas": "1920x1080",
+ "background": "stage_alien",
+ "beats": "auto",
+ "characters": [
+  {
+   "name": "alien",
+   "character": "stage_alien",
+   "x": 0.5,
+   "scale": 0.95,
+   "base_mood": "smug",
+   "beat": "groove",
+   "gesture_rate": "lively",
+   "moods_at": [
+    [
+     0,
+     "smug"
+    ],
+    [
+     47.8,
+     "happy"
+    ],
+    [
+     50,
+     "smug"
+    ],
+    [
+     95.8,
+     "happy"
+    ],
+    [
+     98,
+     "smug"
+    ],
+    [
+     104.5,
+     "happy"
+    ]
+   ],
+   "actions": [
+    [
+     0.5,
+     "step_in"
+    ],
+    [
+     24,
+     "dodge"
+    ],
+    [
+     48,
+     "hop"
+    ],
+    [
+     72,
+     "dodge"
+    ],
+    [
+     96,
+     "hop"
+    ]
+   ]
+  }
+ ],
+ "speakers": [
+  [
+   0.39,
+   104.35,
+   "alien"
+  ]
+ ],
+ "camera": {
+  "style": "auto",
+  "cuts": false
+ }
+}

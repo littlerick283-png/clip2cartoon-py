@@ -1,0 +1,23 @@
+{
+ "name": "word_nerd",
+ "face": "heart",
+ "skin": "#ecc4a6",
+ "hair": "bun",
+ "hair_color": "#5a3422",
+ "brow_color": "#4a2a1a",
+ "lashes": true,
+ "glasses": "round",
+ "glasses_color": "#2a2a30",
+ "ears": "human",
+ "lips": "full",
+ "lip_color": "#c06a6a",
+ "rest_mouth": "smirk",
+ "outfit": "tshirt",
+ "outfit_color": "#e8e0d0",
+ "jacket": "open",
+ "jacket_color": "#6a4a8a",
+ "podium": true,
+ "podium_style": "table",
+ "podium_color": "#8a6a4a",
+ "background": "study"
+}

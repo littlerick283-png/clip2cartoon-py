@@ -1,0 +1,15 @@
+{
+ "head": "alien",
+ "skin": "#a9aca8",
+ "hat": "cap",
+ "hat_color": "#b4b6b4",
+ "hat_accent": "#8a8c8a",
+ "outfit": "tshirt",
+ "outfit_color": "#f2f2f0",
+ "chain": true,
+ "pendant": "$",
+ "prop": "bag",
+ "prop_color": "#1a1a1c",
+ "background": "trading",
+ "name": "heist_alien"
+}

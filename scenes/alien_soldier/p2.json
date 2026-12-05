@@ -1,0 +1,39 @@
+{
+ "canvas": "1920x1080",
+ "background": "patient_alien",
+ "characters": [
+  {
+   "name": "alien",
+   "character": "patient_alien",
+   "x": 0.5,
+   "scale": 0.95,
+   "base_mood": "sad",
+   "auto_gestures": true,
+   "moods_at": [
+    [
+     0,
+     "sad"
+    ],
+    [
+     5,
+     "neutral"
+    ],
+    [
+     8,
+     "smug"
+    ]
+   ]
+  }
+ ],
+ "speakers": [
+  [
+   0,
+   99,
+   "alien"
+  ]
+ ],
+ "camera": {
+  "style": "calm",
+  "cuts": false
+ }
+}

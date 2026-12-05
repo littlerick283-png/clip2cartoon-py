@@ -1,0 +1,15 @@
+{
+ "preset": "alien_cowboy",
+ "name": "field_alien",
+ "skin": "#a9aba6",
+ "cheek_color": "#999b96",
+ "hat": "none",
+ "outfit": "tshirt",
+ "outfit_color": "#f4f4f2",
+ "tie": false,
+ "pin": true,
+ "chain": true,
+ "chain_color": "#d9b44a",
+ "pendant_shape": "tag",
+ "background": "field"
+}

@@ -1,0 +1,11 @@
+{
+ "name": "soldier_alien",
+ "head": "alien",
+ "skin": "#a6a8a2",
+ "hat": "helmet",
+ "hat_color": "#c8ae84",
+ "outfit": "army",
+ "outfit_color": "#b89a6e",
+ "camo": true,
+ "background": "desert_base"
+}

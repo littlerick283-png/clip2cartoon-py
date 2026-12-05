@@ -1,0 +1,44 @@
+{
+ "name": "store_clerk",
+ "head": "round",
+ "skin": "#6a4632",
+ "ears": "human",
+ "hair": "balding",
+ "hair_color": "#c8c4bc",
+ "brow_color": "#d8d4cc",
+ "facial_hair": "mustache",
+ "wrinkles": true,
+ "outfit": "polo",
+ "outfit_color": "#8a2430",
+ "outfit_pattern": "argyle",
+ "sleeve_color": "#8a2430",
+ "extras": [
+  {
+   "shape": "box",
+   "anchor": "chest_left",
+   "size": [
+    110,
+    40
+   ],
+   "color": "#f4f4f4",
+   "radius": 6
+  },
+  {
+   "shape": "text",
+   "anchor": "chest_left",
+   "size": [
+    0,
+    26
+   ],
+   "text": "LARRY",
+   "color": "#1a1a1a",
+   "outline": false
+  }
+ ],
+ "background": "corner_store",
+ "pattern_colors": [
+  "#d8a838",
+  "#f0e6d0"
+ ],
+ "face": "long"
+}

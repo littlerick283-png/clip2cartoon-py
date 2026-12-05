@@ -1,0 +1,7 @@
+{
+ "name": "interrogation_set",
+ "head": "round",
+ "podium": true,
+ "podium_style": "table",
+ "background": "interrogation"
+}

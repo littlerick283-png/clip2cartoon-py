@@ -1,0 +1,10 @@
+{
+  "canvas": "1920x1080",
+  "background": "interrogation_set",
+  "foreground": "interrogation_set",
+  "characters": [
+    {"name": "detective", "character": "detective", "x": 0.28, "scale": 0.92},
+    {"name": "alien", "character": "tank_alien", "x": 0.72, "scale": 0.92}
+  ],
+  "speakers": "speakers.txt"
+}

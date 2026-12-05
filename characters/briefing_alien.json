@@ -1,0 +1,12 @@
+{
+ "preset": "field_alien",
+ "name": "briefing_alien",
+ "skin": "#b0b3ae",
+ "cheek_color": "#a0a39e",
+ "outfit": "polo",
+ "outfit_color": "#a8966c",
+ "pin": false,
+ "chain": false,
+ "badge": "STAFF",
+ "background": "classroom"
+}

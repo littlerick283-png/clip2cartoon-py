@@ -1,0 +1,11 @@
+{
+ "preset": "alien_cowboy",
+ "name": "alien_rally",
+ "skin": "#b9bdb8",
+ "cheek_color": "#a3a8a2",
+ "hat": "cap",
+ "hat_color": "#c8202c",
+ "hat_accent": "#b01c27",
+ "podium": true,
+ "background": "rally"
+}

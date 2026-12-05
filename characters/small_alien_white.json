@@ -1,0 +1,12 @@
+{
+ "name": "small_alien_white",
+ "head": "alien",
+ "skin": "#a8aaa6",
+ "outfit": "tshirt",
+ "outfit_color": "#f4f4f2",
+ "chain": true,
+ "chain_color": "#d8b44a",
+ "pendant": "E",
+ "build": 0.8,
+ "background": "park"
+}

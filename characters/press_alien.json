@@ -1,0 +1,11 @@
+{
+ "preset": "field_alien",
+ "name": "press_alien",
+ "skin": "#b6b8b4",
+ "cheek_color": "#a4a6a2",
+ "pin": false,
+ "pendant_shape": "letter",
+ "pendant": "E",
+ "badge": "PRESS",
+ "background": "checkpoint"
+}

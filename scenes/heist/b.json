@@ -1,0 +1,42 @@
+{
+ "background": "heist_alien_office",
+ "characters": [
+  {
+   "name": "alien",
+   "character": "heist_alien_office",
+   "x": 0.5,
+   "scale": 0.9,
+   "base_mood": "scared",
+   "moods_at": [
+    [
+     0,
+     "scared"
+    ],
+    [
+     4.8,
+     "smug"
+    ]
+   ],
+   "auto_gestures": false,
+   "gestures": [],
+   "actions": [
+    [
+     4.5,
+     "step_in"
+    ]
+   ]
+  }
+ ],
+ "speakers": [
+  [
+   0,
+   99,
+   "alien"
+  ]
+ ],
+ "canvas": "1920x1080",
+ "camera": {
+  "style": "calm",
+  "cuts": false
+ }
+}

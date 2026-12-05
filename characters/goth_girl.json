@@ -1,0 +1,132 @@
+{
+ "name": "goth_girl",
+ "canvas": "1080x1920",
+ "face": "heart",
+ "skin": "#f4dccc",
+ "hair": "long",
+ "hair_color": "#141216",
+ "brow_color": "#141216",
+ "lashes": true,
+ "eye_color": "#4a3a5a",
+ "lips": "full",
+ "lip_color": "#5a2a3a",
+ "rest_mouth": "smirk",
+ "ears": "human",
+ "outfit": "tshirt",
+ "outfit_color": "#18181c",
+ "sleeve_color": "#f4dccc",
+ "chain": true,
+ "chain_color": "#c8c8d0",
+ "pendant": "",
+ "pendant_shape": "none",
+ "extras": [
+  {
+   "shape": "star",
+   "anchor": "chest",
+   "offset": [
+    0,
+    20
+   ],
+   "size": [
+    110,
+    110
+   ],
+   "color": "#b8b0c8",
+   "outline": false
+  },
+  {
+   "shape": "text",
+   "anchor": "chest",
+   "offset": [
+    0,
+    105
+   ],
+   "size": [
+    0,
+    34
+   ],
+   "text": "NIGHTSHADE",
+   "color": "#b8b0c8",
+   "outline": false
+  },
+  {
+   "shape": "polygon",
+   "anchor": "shoulder_left",
+   "offset": [
+    30,
+    30
+   ],
+   "points": [
+    [
+     0,
+     -28
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     0,
+     28
+    ],
+    [
+     -24,
+     0
+    ]
+   ],
+   "color": "#3a3a4a",
+   "outline": false
+  },
+  {
+   "shape": "line",
+   "anchor": "neck",
+   "offset": [
+    24,
+    0
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     10,
+     26
+    ],
+    [
+     0,
+     52
+    ]
+   ],
+   "color": "#3a3a4a",
+   "width": 5
+  },
+  {
+   "shape": "circle",
+   "anchor": "ear_left",
+   "offset": [
+    0,
+    40
+   ],
+   "size": [
+    14,
+    14
+   ],
+   "color": "#c8c8d0"
+  },
+  {
+   "shape": "circle",
+   "anchor": "ear_right",
+   "offset": [
+    0,
+    40
+   ],
+   "size": [
+    14,
+    14
+   ],
+   "color": "#c8c8d0"
+  }
+ ],
+ "background": "bedroom"
+}

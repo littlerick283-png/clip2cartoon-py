@@ -1,0 +1,58 @@
+{
+ "name": "green_mentor",
+ "head": "round",
+ "skin": "#6cbf58",
+ "ears": "pointy",
+ "hair": "none",
+ "brow_color": "#2e6a28",
+ "eye_color": "#1a1a1a",
+ "outfit": "robe",
+ "outfit_color": "#f2f2f2",
+ "robe_inner": "#4a2f7a",
+ "sleeve_color": "#4a2f7a",
+ "extras": [
+  {
+   "shape": "line",
+   "anchor": "forehead",
+   "offset": [
+    -30,
+    -40
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -20,
+     -120
+    ]
+   ],
+   "color": "#4a9a40",
+   "width": 9,
+   "layer": "top"
+  },
+  {
+   "shape": "line",
+   "anchor": "forehead",
+   "offset": [
+    30,
+    -40
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     -120
+    ]
+   ],
+   "color": "#4a9a40",
+   "width": 9,
+   "layer": "top"
+  }
+ ],
+ "background": "none"
+}

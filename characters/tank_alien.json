@@ -1,0 +1,12 @@
+{
+ "preset": "field_alien",
+ "name": "tank_alien",
+ "skin": "#a8aca8",
+ "cheek_color": "#989c98",
+ "outfit": "singlet",
+ "outfit_color": "#efefe8",
+ "pin": false,
+ "pendant_shape": "letter",
+ "pendant": "E",
+ "background": "none"
+}

@@ -1,0 +1,16 @@
+{
+ "preset": "soldier_alien",
+ "name": "patient_alien",
+ "hat": "none",
+ "outfit": "tshirt",
+ "outfit_color": "#b8c8d8",
+ "outfit_pattern": "polka",
+ "pattern_colors": [
+  "#7a90b0"
+ ],
+ "chain": true,
+ "chain_color": "#d8b040",
+ "pendant": "E",
+ "background": "hospital",
+ "camo": false
+}

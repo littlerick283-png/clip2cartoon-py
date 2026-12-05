@@ -1,0 +1,14 @@
+{
+ "name": "detective",
+ "head": "round",
+ "skin": "#e8b896",
+ "hair": "short",
+ "hair_color": "#2e241e",
+ "eye_color": "#4a3a2a",
+ "outfit": "dress_shirt",
+ "shirt_color": "#f4f4f2",
+ "tie": true,
+ "tie_color": "#2a2c34",
+ "build": 1.3,
+ "background": "none"
+}

@@ -1,0 +1,76 @@
+{
+ "name": "spiky_prince",
+ "head": "round",
+ "skin": "#f0c6a0",
+ "hair": "spiky",
+ "hair_color": "#141416",
+ "brow_color": "#141416",
+ "brow_size": 1.5,
+ "eye_color": "#1a1a1a",
+ "outfit": "tshirt",
+ "outfit_color": "#2a52b8",
+ "sleeve_color": "#2a52b8",
+ "build": 1.1,
+ "extras": [
+  {
+   "shape": "polygon",
+   "anchor": "chest",
+   "offset": [
+    0,
+    -30
+   ],
+   "points": [
+    [
+     -230,
+     -70
+    ],
+    [
+     230,
+     -70
+    ],
+    [
+     200,
+     170
+    ],
+    [
+     -200,
+     170
+    ]
+   ],
+   "color": "#f2f2ec",
+   "outline": true,
+   "width": 5
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "shoulder_left",
+   "offset": [
+    10,
+    -10
+   ],
+   "size": [
+    130,
+    80
+   ],
+   "color": "#e6c040",
+   "outline": true,
+   "width": 5
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "shoulder_right",
+   "offset": [
+    -10,
+    -10
+   ],
+   "size": [
+    130,
+    80
+   ],
+   "color": "#e6c040",
+   "outline": true,
+   "width": 5
+  }
+ ],
+ "background": "none"
+}

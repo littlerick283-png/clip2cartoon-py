@@ -1,0 +1,15 @@
+{
+ "name": "rainbow_wrestler",
+ "head": "round",
+ "skin": "#d9a27a",
+ "hair": "short",
+ "hair_color": "#1e1814",
+ "brow_color": "#1e1814",
+ "eye_color": "#3a2a20",
+ "outfit": "robe",
+ "outfit_color": "#3a5fa8",
+ "outfit_pattern": "rainbow",
+ "robe_inner": "#f4f4f2",
+ "background": "none",
+ "prop": "cup"
+}

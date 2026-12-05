@@ -1,0 +1,9 @@
+{
+ "name": "bar_table_set",
+ "head": "robot",
+ "outfit": "tshirt",
+ "podium": true,
+ "podium_style": "table",
+ "podium_color": "#4a3020",
+ "background": "bar"
+}

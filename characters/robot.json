@@ -1,0 +1,10 @@
+{
+ "name": "robot",
+ "head": "robot",
+ "skin": "#b8c4d0",
+ "eye_color": "#5ff3ff",
+ "outfit": "hoodie",
+ "outfit_color": "#e0663a",
+ "shirt_color": "#ffffff",
+ "background": "space"
+}

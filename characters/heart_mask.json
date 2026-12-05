@@ -1,0 +1,19 @@
+{
+ "name": "heart_mask",
+ "head": "round",
+ "skin": "#c98e68",
+ "ears": "none",
+ "nose": "none",
+ "eye_color": "#3a2a20",
+ "neutral_brows": false,
+ "brow_color": "#e0408a",
+ "mask": "luchador",
+ "mask_color": "#18181a",
+ "mask_accent": "#e0408a",
+ "outfit": "suit",
+ "outfit_color": "#1c1c1e",
+ "shirt_color": "#2a2a2e",
+ "build": 1.25,
+ "background": "backstage",
+ "prop": "cup"
+}

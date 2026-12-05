@@ -1,0 +1,11 @@
+{
+ "preset": "tank_alien",
+ "name": "coin_alien",
+ "outfit": "tshirt",
+ "outfit_color": "#f2f2ee",
+ "chain": true,
+ "chain_color": "#d9b44a",
+ "pendant_shape": "letter",
+ "pendant": "E",
+ "background": "suburb"
+}

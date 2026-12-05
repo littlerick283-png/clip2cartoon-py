@@ -1,0 +1,18 @@
+{
+ "name": "gorilla_mask",
+ "head": "round",
+ "skin": "#2a2a2c",
+ "ears": "human",
+ "nose": "button",
+ "snout": true,
+ "snout_color": "#6e6862",
+ "eyes": "dot",
+ "brow_color": "#111112",
+ "brow_size": 2.0,
+ "neutral_brows": true,
+ "outfit": "hoodie",
+ "outfit_color": "#1c1c1e",
+ "shirt_color": "#2c2c2e",
+ "build": 1.35,
+ "background": "parking_lot"
+}

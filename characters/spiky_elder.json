@@ -1,0 +1,25 @@
+{
+ "name": "spiky_elder",
+ "head": "round",
+ "skin": "#f0c4a0",
+ "hair": "spiky",
+ "hair_color": "#ffd84a",
+ "brow_color": "#c8981a",
+ "eye_color": "#2a8a8a",
+ "outfit": "tshirt",
+ "outfit_color": "#f07a1e",
+ "sleeve_color": "#2a4aa8",
+ "build": 1.15,
+ "extras": [
+  {
+   "shape": "box",
+   "anchor": "belly",
+   "size": [
+    600,
+    44
+   ],
+   "color": "#2a4aa8"
+  }
+ ],
+ "background": "none"
+}

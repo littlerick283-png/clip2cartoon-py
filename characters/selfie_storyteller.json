@@ -1,0 +1,16 @@
+{
+ "name": "selfie_storyteller",
+ "head": "round",
+ "skin": "#6e4a34",
+ "hair": "short",
+ "hair_color": "#151210",
+ "facial_hair": "beard",
+ "brow_color": "#151210",
+ "eye_color": "#2a1e16",
+ "outfit": "hoodie",
+ "outfit_color": "#7c7c80",
+ "shirt_color": "#5c5c60",
+ "build": 1.35,
+ "background": "plain",
+ "bg_color": "#c9b8a4"
+}

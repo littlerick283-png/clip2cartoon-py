@@ -1,0 +1,19 @@
+{
+ "name": "fox_wizard",
+ "head": "round",
+ "skin": "#e8873a",
+ "ears": "pointy",
+ "nose": "button",
+ "snout": true,
+ "snout_color": "#fff3e6",
+ "eyes": "dot",
+ "brow_color": "#7a3d12",
+ "hat": "wizard",
+ "hat_color": "#4b3a9a",
+ "hat_accent": "#ffd84d",
+ "outfit": "hoodie",
+ "outfit_color": "#4b3a9a",
+ "background": "gradient",
+ "bg_color": "#1c1438",
+ "bg_color2": "#5a3f9a"
+}

@@ -1,0 +1,14 @@
+{
+ "name": "alien_aide",
+ "head": "alien",
+ "skin": "#a8aaa6",
+ "glasses": "round",
+ "glasses_color": "#c8c8cc",
+ "outfit": "suit",
+ "outfit_color": "#141418",
+ "tie": true,
+ "tie_color": "#2a2a30",
+ "rest_mouth": "smirk",
+ "background": "curtain",
+ "bg_color": "#1e3466"
+}

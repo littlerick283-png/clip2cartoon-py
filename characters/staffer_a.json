@@ -1,0 +1,15 @@
+{
+ "name": "staffer_a",
+ "head": "round",
+ "skin": "#f1c8a6",
+ "hair": "short",
+ "hair_color": "#4a3526",
+ "facial_hair": "beard",
+ "eye_color": "#3a5a7a",
+ "outfit": "suit",
+ "outfit_color": "#1c2434",
+ "tie": true,
+ "tie_color": "#b3202c",
+ "pin": true,
+ "background": "none"
+}

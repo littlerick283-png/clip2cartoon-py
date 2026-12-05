@@ -1,0 +1,66 @@
+{
+ "canvas": "1920x1080",
+ "background": "soldier_alien",
+ "characters": [
+  {
+   "name": "alien",
+   "character": "soldier_alien",
+   "x": 0.5,
+   "scale": 0.95,
+   "base_mood": "neutral",
+   "auto_gestures": true,
+   "moods_at": [
+    [
+     0,
+     "smug"
+    ],
+    [
+     9.0,
+     "angry"
+    ],
+    [
+     20.2,
+     "scared"
+    ],
+    [
+     24,
+     "sad"
+    ],
+    [
+     28.8,
+     "scared"
+    ]
+   ],
+   "actions": [
+    [
+     0.3,
+     "step_in"
+    ],
+    [
+     9.0,
+     "sink"
+    ],
+    [
+     20.3,
+     "shake"
+    ],
+    [
+     22.4,
+     "fall"
+    ]
+   ]
+  }
+ ],
+ "speakers": [
+  [
+   0,
+   99,
+   "alien"
+  ]
+ ],
+ "camera": {
+  "style": "auto",
+  "shake": true,
+  "cuts": false
+ }
+}

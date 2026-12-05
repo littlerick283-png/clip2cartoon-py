@@ -1,0 +1,29 @@
+{
+  "canvas": "1920x1080",
+  "background": "heart_mask",
+  "characters": [
+    {
+      "name": "rainbow",
+      "character": "rainbow_wrestler",
+      "x": 0.3,
+      "scale": 0.9
+    },
+    {
+      "name": "masked",
+      "character": "heart_mask",
+      "x": 0.7,
+      "scale": 0.95,
+      "actions": [
+        [
+          2.1,
+          "step_in"
+        ],
+        [
+          5.4,
+          "step_back"
+        ]
+      ]
+    }
+  ],
+  "speakers": "speakers.txt"
+}

@@ -1,0 +1,15 @@
+{
+ "name": "alien_cowboy",
+ "head": "alien",
+ "skin": "#b0bab0",
+ "cheek_color": "#96a096",
+ "hat": "cowboy",
+ "hat_color": "#e8d6ac",
+ "hat_accent": "#785537",
+ "outfit": "suit",
+ "outfit_color": "#222c4e",
+ "tie": true,
+ "tie_color": "#be232d",
+ "pin": true,
+ "background": "ranch"
+}

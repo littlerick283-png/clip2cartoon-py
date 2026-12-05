@@ -1,0 +1,23 @@
+{
+ "name": "spiky_kid",
+ "head": "round",
+ "skin": "#f2c8a4",
+ "hair": "spiky",
+ "hair_color": "#ffd23a",
+ "brow_color": "#c8981a",
+ "eye_color": "#2a8a8a",
+ "outfit": "tshirt",
+ "outfit_color": "#5a3f8e",
+ "extras": [
+  {
+   "shape": "box",
+   "anchor": "belly",
+   "size": [
+    560,
+    40
+   ],
+   "color": "#2a4aa8"
+  }
+ ],
+ "background": "none"
+}

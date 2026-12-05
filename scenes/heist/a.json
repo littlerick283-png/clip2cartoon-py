@@ -1,0 +1,56 @@
+{
+ "background": "heist_alien",
+ "characters": [
+  {
+   "name": "alien",
+   "character": "heist_alien",
+   "x": 0.42,
+   "scale": 0.95,
+   "base_mood": "smug",
+   "moods_at": [
+    [
+     0,
+     "smug"
+    ],
+    [
+     5.0,
+     "scared"
+    ],
+    [
+     7.2,
+     "smug"
+    ]
+   ],
+   "auto_gestures": false,
+   "gestures": [
+    [
+     1.0,
+     "point_l",
+     1.4
+    ]
+   ],
+   "actions": [
+    [
+     4.9,
+     "sink"
+    ],
+    [
+     7.0,
+     "rise"
+    ]
+   ]
+  }
+ ],
+ "speakers": [
+  [
+   0,
+   99,
+   "alien"
+  ]
+ ],
+ "canvas": "1920x1080",
+ "camera": {
+  "style": "calm",
+  "cuts": false
+ }
+}

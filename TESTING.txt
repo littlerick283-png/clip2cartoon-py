@@ -1,0 +1,42 @@
+CARTOON MAKER - TEST CHECKLIST (about 15 minutes)
+
+Before you start: unzip into a NEW folder. If you want to skip the one-time lip-sync download,
+copy the "bin" folder from your old avatar-animator folder into the new one.
+Use any short clip of someone talking (10-20 seconds is plenty on a slower PC).
+
+TEST 1 - It starts
+  Double-click "Cartoon Maker.bat".
+  PASS: the window opens and shows a character picture after a few seconds.
+  If it fails: copy everything in the black window and send it to Claude.
+
+TEST 2 - Lip sync works (the important one)
+  Pick your clip, leave everything else as is, tick "Fast mode", click "Make video".
+  Watch the log box at the bottom while it works. Find the line that starts with "engine:".
+  PASS: it says   engine: rhubarb
+  NOT QUITE: it says   engine: volume-fallback   (video still works, mouth just flaps)
+     -> copy the 5 lines just above it and send them to Claude.
+  The video opens by itself when done, saved next to your clip as  yourclip_cartoon.mp4
+
+TEST 3 - New look
+  Choose character "Store Clerk" (Larry), then Face shape "Long", Fast mode on, Make video.
+  PASS: Larry has a long face, a warm glow along his right side, and glances around
+  with his eyes now and then.
+
+TEST 4 - Music
+  Pick a music clip (any song with a beat). Tick "Music video: nod to the beat". Make video.
+  In the log, find "beat sync:".
+  PASS: it says  beat sync: 123 beats  (any number). Head nods on the beat.
+  If it says "librosa" or "No module": that's the optional extras, do TEST 5 first.
+
+TEST 5 - Optional extras (skip if your PC is slow or low on space)
+  Double-click "Install Extras.bat". At the end it lists 4 items as OK or "not installed".
+  Send Claude that list either way.
+  If all OK: pick a clip with 2+ people, click "Analyze clip".
+  PASS: a picture of each person's face pops up and the status line says who talks how long.
+
+SPEED NOTE
+  On a slower PC "Fast mode" makes 720p videos about twice as fast. A 1-minute clip may
+  still take several minutes; that's normal. Keep the black window open while it works.
+
+WHAT TO SEND BACK
+  For each test: PASS, or the text it showed. That's all Claude needs.

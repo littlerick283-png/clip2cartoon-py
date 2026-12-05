@@ -1,0 +1,9 @@
+{
+ "head": "alien",
+ "skin": "#a4a6a4",
+ "outfit": "tshirt",
+ "outfit_color": "#f4f4f2",
+ "build": 0.85,
+ "background": "parking_lot",
+ "name": "lot_alien"
+}

@@ -1,0 +1,27 @@
+{
+ "canvas": "1920x1080",
+ "background": "ski_mask_rapper",
+ "beats": "auto",
+ "characters": [
+  {
+   "name": "rapper",
+   "character": "ski_mask_rapper",
+   "x": 0.5,
+   "scale": 1.15,
+   "base_mood": "angry",
+   "beat": "nod",
+   "gesture_rate": "normal"
+  }
+ ],
+ "speakers": [
+  [
+   0,
+   61,
+   "rapper"
+  ]
+ ],
+ "camera": {
+  "style": "auto",
+  "cuts": false
+ }
+}
