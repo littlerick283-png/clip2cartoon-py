@@ -83,7 +83,27 @@ def load_transcript(path: str | None = None, text: str | None = None,
         subs = embedded_subtitles(media_path)
         if subs:
             return Transcript(subs)
+        return auto_transcribe(media_path)
     return None
+
+
+def auto_transcribe(media_path: str, model: str = "base") -> Transcript | None:
+    """Speech-to-text for captions when there's no script or subtitles (needs faster-whisper)."""
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None
+    print("   transcribing speech for captions...")
+    # decode with ffmpeg ourselves: faster-whisper's own decoder breaks on some files
+    raw = subprocess.run([ffmpeg_exe(), "-loglevel", "error", "-i", str(media_path), "-f", "s16le",
+                          "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
+    if not raw:
+        return None
+    audio = np.frombuffer(raw, np.int16).astype(np.float32) / 32768.0
+    segs, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(audio, word_timestamps=True)
+    words = [(w.start, w.end, w.word.strip()) for seg in segs for w in (seg.words or []) if w.word.strip()]
+    return Transcript(words) if words else None
 
 
 # ---------------------------------------------------------------- timing

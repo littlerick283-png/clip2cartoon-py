@@ -1,0 +1,93 @@
+{
+ "name": "site_witness_v",
+ "canvas": "1080x1920",
+ "face": "oval",
+ "skin": "#b98458",
+ "hair": "short",
+ "hair_color": "#1b1714",
+ "brow_color": "#1b1714",
+ "eye_shape": "narrow",
+ "facial_hair": "thin_mustache",
+ "rest_mouth": "flat",
+ "hat": "cap",
+ "hat_color": "#3b3c40",
+ "hat_accent": "#2a2b2e",
+ "outfit": "polo",
+ "outfit_color": "#a9a59d",
+ "build": 1.05,
+ "extras": [
+  {
+   "shape": "box",
+   "anchor": "neck",
+   "offset": [
+    0,
+    30
+   ],
+   "size": [
+    230,
+    120
+   ],
+   "color": "#6e2433",
+   "radius": 40
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "head_top",
+   "offset": [
+    -36,
+    40
+   ],
+   "size": [
+    64,
+    30
+   ],
+   "color": "#3d6a8c",
+   "outline": "#111111",
+   "layer": "top"
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "head_top",
+   "offset": [
+    36,
+    40
+   ],
+   "size": [
+    64,
+    30
+   ],
+   "color": "#3d6a8c",
+   "outline": "#111111",
+   "layer": "top"
+  },
+  {
+   "shape": "box",
+   "anchor": "shoulder_left",
+   "offset": [
+    0,
+    160
+   ],
+   "size": [
+    70,
+    22
+   ],
+   "color": "#d8e83a",
+   "outline": false
+  },
+  {
+   "shape": "box",
+   "anchor": "shoulder_right",
+   "offset": [
+    0,
+    160
+   ],
+   "size": [
+    70,
+    22
+   ],
+   "color": "#d8e83a",
+   "outline": false
+  }
+ ],
+ "background": "desert_base"
+}
