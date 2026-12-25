@@ -6,6 +6,7 @@ See pipeline/scene.py for the scene file format. Who-speaks-when lives in a plai
 text file (e.g. speakers.txt) so it's easy to correct and re-render.
 """
 import argparse
+import json
 import tempfile
 import time
 from pathlib import Path
@@ -14,7 +15,7 @@ from main import resolve_character
 from pipeline.audio_prep import clean_audio, get_frame_volumes, normalize_audio
 from pipeline.lipsync import generate_mouth_timeline
 from pipeline.captions import CaptionRenderer, CaptionStyle, load_transcript, time_words
-from pipeline.scene import render_scene
+from pipeline.scene import render_closeups, render_scene
 
 
 def main():
@@ -50,13 +51,14 @@ def main():
         if tr and not a.no_captions:
             time_words(tr, mouths, a.fps)
             if tr.words:
-                import json
                 W, H = (int(v) for v in json.loads(Path(a.scene).read_text(encoding="utf-8")).get("canvas", "1920x1080").lower().split("x"))
                 cap = CaptionRenderer(tr.words, (W, H), a.fps, CaptionStyle(position=a.caption_pos))
                 print(f"   captions: {len(cap.pages)} lines")
         print("3. Characters...")
-        render_scene(a.scene, audio, out, fps=a.fps, resolve_character=resolve_character,
-                     mouths_global=mouths, volumes=volumes, captions=cap)
+        layout = json.loads(Path(a.scene).read_text(encoding="utf-8")).get("layout")
+        render = render_closeups if layout == "closeups" else render_scene
+        render(a.scene, audio, out, fps=a.fps, resolve_character=resolve_character,
+               mouths_global=mouths, volumes=volumes, captions=cap)
     print(f"Done! Saved to {out}  ({time.time() - t0:.1f}s for {duration:.1f}s of audio)")
 
 

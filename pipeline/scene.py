@@ -21,8 +21,14 @@ Scene file (JSON):
   "speakers": "speakers.txt",                  # or an inline list of [start, end, name]
   "foreground": "interrogation_set",           # optional: a character whose foreground.png (e.g. a
                                                # shared table) is drawn over everyone
-  "camera": {"style": "auto", "shake": false, "cuts": true}   # optional; style auto|calm|wild|off
-}
+  "camera": {"style": "auto", "shake": false, "cuts": true},  # optional; style auto|calm|wild|off
+  "monitor": {"video": "clip.mp4", "box": [x, y, w, h],        # optional: a TV on the wall playing a
+              "crop": [x, y, w, h], "start": 0.0},             # video (crop in source pixels, e.g. to
+                                                               # drop black bars), placed by hand per set
+  "layout": "closeups"                         # optional: vertical one-speaker-at-a-time cuts instead
+}                                              # of everyone in one frame ("closeup_scale", default 1.0;
+                                               # per character "background" for their own shot)
+Per character "lit": true keeps them at full brightness when they aren't speaking (a hype man).
 
 speakers.txt: one line per turn, "<start> <name>", each turn lasting until the next line.
 Times can be seconds (12.5) or m:ss (0:12.5). Lines starting with # are ignored.
@@ -119,6 +125,163 @@ def _dimmed(img):
     return Image.merge("RGBA", (r, g, b, a))
 
 
+class _Monitor:
+    """A TV on the set playing a video, frame by frame, inside a dark bezel."""
+
+    def __init__(self, cfg, base_dir: Path, fps: int, n: int):
+        x, y, w, h = (int(v) for v in cfg["box"])
+        self.box, self.n = (x, y, w, h), n
+        src = Path(cfg["video"])
+        if not src.exists():
+            src = base_dir / cfg["video"]
+        vf = f"fps={fps},scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h}"
+        if cfg.get("crop"):
+            cx, cy, cw, ch = (int(v) for v in cfg["crop"])
+            vf = f"crop={cw}:{ch}:{cx}:{cy}," + vf
+        self.size = w * h * 3
+        self.proc = subprocess.Popen([ffmpeg_exe(), "-loglevel", "error", "-ss", str(float(cfg.get("start", 0))),
+                                      "-i", str(src), "-vf", vf, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                     stdout=subprocess.PIPE, bufsize=10 ** 8)
+        self.last = None
+        pad = max(10, w // 40)
+        bez = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+        from PIL import ImageDraw
+        dr = ImageDraw.Draw(bez)
+        dr.rounded_rectangle([0, 0, w + 2 * pad - 1, h + 2 * pad - 1], pad, fill=(22, 23, 27, 255), outline=(8, 8, 10, 255), width=3)
+        self.bezel, self.pad = bez, pad
+
+    def draw(self, frame):
+        b = self.proc.stdout.read(self.size)
+        if len(b) == self.size:
+            self.last = Image.frombytes("RGB", self.box[2:], b)
+        x, y, w, h = self.box
+        frame.paste(self.bezel, (x - self.pad, y - self.pad), self.bezel)
+        if self.last is not None:
+            frame.paste(self.last, (x, y))
+        else:
+            frame.paste((12, 12, 14), (x, y, x + w, y + h))
+
+    def close(self):
+        try:
+            self.proc.kill()
+        except Exception:
+            pass
+
+
+def _open_monitor(cfg, base_dir: Path, fps: int, n: int):
+    return _Monitor(cfg, base_dir, fps, n) if cfg and cfg.get("video") and cfg.get("box") else None
+
+
+def closeup_shots(turns, names, n, fps, min_shot=0.7):
+    """One shot per speaking turn for close-up cuts: [(first_frame, end_frame, name)].
+    Silence keeps the last shot; shots shorter than min_shot fold into their neighbour."""
+    who = [None] * n
+    for a, b, name in turns:
+        if name in names:
+            for f in range(int(a * fps), min(n, int(b * fps))):
+                who[f] = name
+    cur = next((w for w in who if w), names[0])
+    per = []
+    for w in who:
+        cur = w or cur
+        per.append(cur)
+    shots = []
+    for f, w in enumerate(per):
+        if shots and shots[-1][2] == w:
+            shots[-1][1] = f + 1
+        else:
+            shots.append([f, f + 1, w])
+    short = int(min_shot * fps)
+    changed = True
+    while changed and len(shots) > 1:
+        changed = False
+        for i, sh in enumerate(shots):
+            if sh[1] - sh[0] < short:
+                if i == 0:
+                    shots[1][0] = sh[0]
+                else:
+                    shots[i - 1][1] = sh[1]
+                del shots[i]
+                changed = True
+                break
+        merged = [shots[0]]
+        for sh in shots[1:]:
+            if sh[2] == merged[-1][2]:
+                merged[-1][1] = sh[1]
+            else:
+                merged.append(sh)
+        shots = merged
+    return [tuple(sh) for sh in shots]
+
+
+def render_closeups(scene_path: str, audio_path: str, output_mp4: str, fps: int = 30,
+                    resolve_character=None, mouths_global=None, volumes=None, captions=None) -> None:
+    """layout "closeups": each character gets their own full-frame shot (rendered solo with a rig
+    built at the scene's canvas size) and the video cuts to whoever is talking."""
+    import tempfile
+    scene_path = Path(scene_path)
+    sc = json.loads(scene_path.read_text(encoding="utf-8"))
+    canvas = sc.get("canvas", "1080x1920")
+    W, H = (int(v) for v in canvas.lower().split("x"))
+    n = len(mouths_global)
+    turns = load_speakers(sc["speakers"], scene_path.parent, n / fps)
+    names = [c.get("name", c["character"]) for c in sc["characters"]]
+    shots = closeup_shots(turns, names, n, fps, float(sc.get("min_shot", 0.7)))
+    print(f"   close-ups: {len(shots)} shots")
+    with tempfile.TemporaryDirectory() as tmp:
+        solos = {}
+        for c in sc["characters"]:
+            name = c.get("name", c["character"])
+            solo = {k: v for k, v in sc.items() if k not in ("characters", "layout", "monitor", "foreground")}
+            solo["background"] = c.get("background", sc.get("background"))
+            if solo["background"] is None:
+                solo.pop("background")
+            solo["camera"] = {"style": "calm", "cuts": False}
+            solo["characters"] = [{**c, "name": name, "x": 0.5, "scale": float(sc.get("closeup_scale", 1.0)),
+                                   "lit": True, "react": False}]
+            solo["speakers"] = [[a, b, nm] for a, b, nm in turns if nm == name] or [[0, 0.01, name]]
+            sp = Path(tmp) / f"{name}.json"
+            sp.write_text(json.dumps(solo), encoding="utf-8")
+            out = str(Path(tmp) / f"{name}.mp4")
+            print(f"   rendering {name}'s close-up...")
+            render_scene(str(sp), audio_path, out, fps=fps,
+                         resolve_character=lambda ch: resolve_character(ch, canvas),
+                         mouths_global=mouths_global, volumes=volumes, captions=None)
+            solos[name] = out
+        readers = {nm: subprocess.Popen([ffmpeg_exe(), "-loglevel", "error", "-i", p, "-f", "rawvideo",
+                                         "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, bufsize=10 ** 8)
+                   for nm, p in solos.items()}
+        cmd = [ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+               "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", audio_path, "-map", "0:v", "-map", "1:a",
+               "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+               "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k", "-shortest", output_mp4]
+        proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        size = W * H * 3
+        last = {}
+        shot_of = [None] * n
+        for a, b, nm in shots:
+            for f in range(a, min(b, n)):
+                shot_of[f] = nm
+        for f in range(n):
+            for nm, r in readers.items():  # keep every reader in step
+                b = r.stdout.read(size)
+                if len(b) == size:
+                    last[nm] = b
+            nm = shot_of[f] or names[0]
+            if nm not in last:
+                continue
+            frame = Image.frombytes("RGB", (W, H), last[nm])
+            if captions is not None:
+                captions.draw(frame, f)
+            proc.stdin.write(frame.tobytes())
+        proc.stdin.close()
+        code = proc.wait()
+        for r in readers.values():
+            r.kill()
+    if code != 0:
+        raise RuntimeError(f"FFmpeg exited with code {code}")
+
+
 def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 30,
                  resolve_character=None, wav_path: str | None = None, mouths_global=None,
                  volumes=None, captions=None) -> None:
@@ -155,7 +318,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
             for f in range(int(t0 * fps), min(n, int(t1 * fps))):
                 moods[f] = m if m in rig.moods else moods[f]
         growling = [False] * n
-        lit = [False] * n  # never dimmed (the whole ambient window, so they don't flicker)
+        lit = [bool(c.get("lit", False))] * n  # never dimmed (the whole ambient window, so they don't flicker)
         if c.get("ambient") == "growl":
             a0, a1 = float(c.get("ambient_from", 0)), float(c.get("ambient_to", duration))
             g = growl_frames(n, fps, volumes, a0, a1, seed=7 + i)
@@ -218,6 +381,8 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
             p = Path(resolve_character(sc["foreground"])) / "foreground.png"
         fg_scene = Image.open(p).convert("RGBA").resize((W, H), Image.LANCZOS)
 
+    monitor = _open_monitor(sc.get("monitor"), scene_path.parent, fps, n)
+
     # ---- camera (Layer 2): punch-ins toward the speaker, optional shake, wide/close-up cuts
     from pipeline.camera import apply_camera, plan_camera, plan_cuts
     camcfg = sc.get("camera", {})
@@ -249,6 +414,8 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
         for f in range(n):
             frame = bg.copy()
             t = f / fps
+            if monitor is not None:
+                monitor.draw(frame)
             for c in chars:
                 if t < c["enter"]:
                     continue
@@ -341,6 +508,8 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
     finally:
         proc.stdin.close()
         code = proc.wait()
+        if monitor is not None:
+            monitor.close()
     print(" " * 40, end="\r")
     if code != 0:
         raise RuntimeError(f"FFmpeg exited with code {code}")

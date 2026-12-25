@@ -14,6 +14,8 @@ frame (x of width, y of height). "toward" means toward the middle of the frame.
   bounce     excited hops (groove: one small dip, used for music beats)
   bounce     excited hops                              sink / rise   slump down and stay / come back up
   slide_in_left/right, slide_out_left/right   fast slides (no walking bob)
+  move       [seconds, "move", x]: hop over to a new spot (x = 0..1 of the frame width) and stay
+             there, e.g. an excited hype man changing places
 """
 import math
 
@@ -38,6 +40,31 @@ WALKS = {"enter_left": (-0.75, 0), "enter_right": (0.75, 0), "exit_left": (0, -0
 SLIDES = {"slide_in_left": (-0.75, 0), "slide_in_right": (0.75, 0), "slide_out_left": (0, -0.75), "slide_out_right": (0, 0.75)}
 WALKS.update(SLIDES)
 WALK_TIME = 0.9
+MOVE_TIME = 0.75   # a "move" takes this long, in three small hops
+
+
+def x_at(actions, t, x0):
+    """Where a character stands at time t (fraction of the width) after any "move" actions."""
+    pos = x0
+    for a in sorted((a for a in actions or [] if a[1] == "move" and len(a) > 2), key=lambda a: float(a[0])):
+        t0, target = float(a[0]), float(a[2])
+        if t < t0:
+            break
+        rel = t - t0
+        pos = pos + (target - pos) * _ease(rel / MOVE_TIME) if rel < MOVE_TIME else target
+    return pos
+
+
+def move_offset(actions, t, x0, W, H):
+    """(dx, dy) pixels for "move" actions: sideways travel plus three little hops on the way."""
+    dx = (x_at(actions, t, x0) - x0) * W
+    dy = 0.0
+    for a in actions or []:
+        if a[1] == "move":
+            rel = t - float(a[0])
+            if 0 <= rel < MOVE_TIME:
+                dy -= abs(math.sin(rel / MOVE_TIME * math.pi * 3)) * H * 0.035
+    return dx, dy
 
 
 def _ease(p):
@@ -102,5 +129,8 @@ def build_track(actions, n, fps, size, x_frac):
                     x = end
             dx += x * W
             visible = abs(x) < 0.74
+        mdx, mdy = move_offset(actions, t, x_frac, W, H)
+        dx += mdx
+        dy += mdy
         out.append((round(dx), round(dy), visible))
     return out
