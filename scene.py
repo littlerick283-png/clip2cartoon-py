@@ -26,8 +26,8 @@ def main():
     ap.add_argument("-t", "--transcript", help="Script .txt or .srt (else subtitles inside the video)")
     ap.add_argument("--no-captions", action="store_true")
     ap.add_argument("--caption-pos", choices=["bottom", "middle", "top"], default="bottom")
-    ap.add_argument("--clean-audio", choices=["clean", "light", "off"], default="clean",
-                    help="Fix old/bad audio: clean (default), light (music), off")
+    ap.add_argument("--clean-audio", choices=["restore", "clean", "light", "off"], default="clean",
+                    help="Fix old/bad audio: restore (old tape, pops), clean (default), light (music), off")
     a = ap.parse_args()
     out = a.output or str(Path(a.audio).with_name(Path(a.audio).stem + "_scene.mp4"))
     t0 = time.time()

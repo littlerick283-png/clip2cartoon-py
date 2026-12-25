@@ -195,8 +195,8 @@ def main() -> None:
                     help="Place gestures: 0:12=punch 21=point:2  (poses: point point_l fist open shrug wave punch cross)")
     ap.add_argument("--gestures", choices=["calm", "normal", "lively"], default="calm",
                     help="How often automatic hand gestures happen (calm = rarely, only big moments)")
-    ap.add_argument("--clean-audio", choices=["clean", "light", "off"], default="clean",
-                    help="Fix old/bad audio: clean (default: denoise, de-click, even out levels), light (music), off")
+    ap.add_argument("--clean-audio", choices=["restore", "clean", "light", "off"], default="clean",
+                    help="Fix old/bad audio: restore (old tape: heavy de-click, pops, hiss), clean (default: denoise, de-click, even out levels), light (music), off")
     ap.add_argument("--beat-sync", action="store_true", help="Music: nod the head on every beat (needs librosa)")
     ap.add_argument("--idle-pose", help="Resting pose between gestures: cross, hips, steeple, chin...")
     ap.add_argument("--no-auto-gestures", action="store_true", help="Only the gestures you place")

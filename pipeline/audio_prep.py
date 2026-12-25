@@ -24,6 +24,11 @@ CLEAN_FILTERS = {
     # background noise, then even out quiet and loud speakers and set a standard loudness
     "clean": "highpass=f=80,lowpass=f=12000,adeclick,afftdn=nr=12:nf=-35:tn=1,"
              "dynaudnorm=f=250:g=15:p=0.9,loudnorm=I=-16:TP=-1.5:LRA=11",
+    # old tape / film / vinyl: strong click and pop removal in two passes, repair clipped
+    # peaks, cut the hiss above speech, heavier noise reduction, then even out and set loudness
+    "restore": "highpass=f=90,adeclick=w=40:o=75:t=2:b=2,adeclick=w=80:o=75:t=3:b=4,adeclip=t=8,"
+               "lowpass=f=9000,afftdn=nr=18:nf=-32:tn=1,dynaudnorm=f=250:g=15:p=0.9,"
+               "loudnorm=I=-16:TP=-1.5:LRA=11",
     # music or already-good audio: only rumble cut and standard loudness
     "light": "highpass=f=60,loudnorm=I=-16:TP=-1.5:LRA=11",
 }
