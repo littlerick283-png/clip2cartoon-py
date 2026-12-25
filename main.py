@@ -110,7 +110,8 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                        base_mood: str = "neutral", bg_at: list[str] | None = None,
                        camera: str = "auto", shake: bool = False,
                        gesture_at: list | None = None, gestures_auto: bool = True, gesture_rate: str = "calm",
-                       idle_pose: str | None = None, beat_sync: bool = False, clean: str = "clean") -> dict:
+                       idle_pose: str | None = None, beat_sync: bool = False, clean: str = "clean",
+                       sets: str = "flat", grade: str = "none") -> dict:
     t0 = time.time()
     rig = Rig(rig_dir)
     with tempfile.TemporaryDirectory() as tmp:
@@ -161,7 +162,7 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                      fps=fps, bg_image=bg_image, squash=squash, mood_timeline=mood_tl, captions=cap,
                      bg_schedule=background_schedule(bg_at, rig.size) if bg_at else None,
                      camera=camera, shake=shake, gesture_at=gesture_at, gestures_auto=gestures_auto, gesture_rate=gesture_rate,
-                     idle_pose=idle_pose, beats=beats)
+                     idle_pose=idle_pose, beats=beats, sets=sets, grade=grade)
 
     elapsed = time.time() - t0
     print(f"Done! Saved to {output_mp4}  ({elapsed:.1f}s for {duration:.1f}s of audio)")
@@ -204,6 +205,11 @@ def main() -> None:
     ap.add_argument("--phonetic", action="store_true", help="Phonetic lip sync (non-English speech)")
     ap.add_argument("--seed", type=int, default=42, help="Blink pattern")
     ap.add_argument("--no-squash", action="store_true")
+    ap.add_argument("--sets", choices=["flat", "layered"], default="flat",
+                    help="layered: depth-layered set drawn for this canvas, with parallax and set lighting "
+                         "(bedroom, studio, desert_base, night_street, classroom)")
+    ap.add_argument("--grade", choices=["none", "auto", "warm", "cool", "muted", "night", "neon"], default="none",
+                    help="Colour grade over the whole frame; auto follows the story's mood, else the set's look")
     a = ap.parse_args()
 
     audio = Path(a.audio)
@@ -216,7 +222,8 @@ def main() -> None:
                        caption_style=style, moods=a.moods, base_mood=a.base_mood, bg_at=a.bg_at,
                        camera=a.camera, shake=a.shake,
                        gesture_at=parse_gestures(a.gesture_at), gestures_auto=not a.no_auto_gestures, gesture_rate=a.gestures,
-                       idle_pose=a.idle_pose, beat_sync=a.beat_sync, clean=a.clean_audio)
+                       idle_pose=a.idle_pose, beat_sync=a.beat_sync, clean=a.clean_audio,
+                       sets=a.sets, grade=a.grade)
 
 
 if __name__ == "__main__":

@@ -125,8 +125,29 @@ def render_video(
     gesture_rate: str = "calm",
     idle_pose: str | None = None,
     beats: list | None = None,
+    sets: str = "flat",
+    grade: str | None = None,
 ):
     rig = Rig(rig_dir)
+    backdrop = None
+    if sets == "layered" and not bg_image and not bg_schedule:
+        from pipeline.backdrop import Backdrop, light_rig
+        backdrop = Backdrop.for_rig(rig.root, rig.size)
+        if backdrop is None:
+            print("   layered sets: this background has no layered version yet; using the flat one")
+        else:
+            print(f"   layered set: {backdrop.kind} (parallax, depth blur, set lighting)")
+    from pipeline.grade import pick as pick_grade, saturate
+    grader = pick_grade(grade, mood_timeline, backdrop.light.get("grade") if backdrop else None)
+    sat = grader.sat if grader is not None else 1.0
+    if grader is not None:
+        print(f"   colour grade: {grader.name}")
+    if backdrop is not None or grader is not None:
+        from pipeline.backdrop import light_rig
+        light_rig(rig, backdrop.light if backdrop is not None else None, sat)
+        if backdrop is not None:
+            backdrop.saturate(sat)
+    sdir = backdrop.shadow_dir if backdrop is not None else 1   # drop shadows fall away from the light
     from pipeline.expression import laugh_mouths, laugh_motion
     mouth_timeline = laugh_mouths(mouth_timeline, mood_timeline, volumes)
     from pipeline.expression import idle_darts, lagged, mood_blinks
@@ -144,6 +165,9 @@ def render_video(
 
     # bg_schedule: [(start_seconds, RGB image), ...] -> hard cut to each at its time
     sched = sorted(((t, im.convert("RGB").resize((width, height))) for t, im in (bg_schedule or [])), key=lambda x: x[0])
+    if sat != 1.0:
+        bg = saturate(bg, sat)
+        sched = [(t, saturate(im, sat)) for t, im in sched]
 
     cx = width / 2
     scaled: dict[tuple[int, int], tuple[Image.Image, int, int]] = {}
@@ -206,7 +230,9 @@ def render_video(
     cam = plan_camera(volumes, fps, (width, height), focus=lambda f: fpt, style=camera, shake=shake)
     try:
         for i in range(n):
-            if sched:
+            if backdrop is not None:
+                frame = backdrop.base(i, fps, cam[i] if cam is not None else None)
+            elif sched:
                 cur = bg
                 for t0, im in sched:
                     if i / fps >= t0:
@@ -244,7 +270,7 @@ def render_video(
                         scaled[skey] = (drop_shadow(img, max(4, width // 160)), 0, 0)
                     sh = scaled[skey][0]
                     off = max(6, width // 110)
-                    frame.paste(sh, (x + off, y + dy + off // 2), sh)
+                    frame.paste(sh, (x + sdir * off, y + dy + off // 2), sh)
                 frame.paste(img, (x, y + dy), img)
                 if k == 0 and y + img.height >= height and dy < 0:
                     # Body runs off the bottom edge: bouncing up would open a gap, so
@@ -269,7 +295,7 @@ def render_video(
                     hshadows[skey] = drop_shadow(gimg, max(4, width // 160))
                 off = max(6, width // 110)
                 simg, sx_, sy_ = tcache.get(("shadow",) + skey, hshadows[skey], gx, gy, (px, py), ang, sx * hs, sy * hs, (npx, npy), fast=True)
-                frame.paste(simg, (sx_ + off, sy_ + off // 2), simg)
+                frame.paste(simg, (sx_ + sdir * off, sy_ + off // 2), simg)
                 img, x, y = tcache.get(skey, gimg, gx, gy, (px, py), ang, sx * hs, sy * hs, (npx, npy))
                 frame.paste(img, (x, y), img)
             if front_arm is not None:  # hand over the face (facepalm, salute...)
@@ -278,8 +304,12 @@ def render_video(
             if rig.foreground is not None:
                 fgl = rig.foreground
                 frame.paste(fgl.img, (fgl.x, fgl.y), fgl.img)
+            if backdrop is not None:
+                backdrop.draw_near(frame, cam[i] if cam is not None else None)
             if cam is not None:
                 frame = apply_camera(frame, cam[i])
+            if grader is not None:
+                frame = grader(frame)
             if captions is not None:
                 captions.draw(frame, i)
             process.stdin.write(frame.tobytes())

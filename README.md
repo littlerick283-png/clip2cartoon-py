@@ -52,6 +52,22 @@ pip install -r requirements-extra.txt   # opencv, mediapipe, scenedetect, libros
 python tools/analyze_clip.py clip.mp4 -o drafts/clip
 ```
 
+### Layered sets and colour grades (opt-in)
+```bash
+python main.py clip.mp4 -c long_hair_streamer --canvas 1080x1920 --sets layered --grade auto
+```
+`--sets layered` redraws the character's background for the canvas it's rendered at (vertical
+or wide) in depth layers: a soft back wall or sky, sharp props, and an out-of-focus object in
+front of the character. The layers drift at different speeds as the camera moves (parallax),
+a few lights twinkle, and the set's light falls on the character: a soft shadow on the side away
+from the light and a coloured rim on the lit side. Layered so far: bedroom, studio, desert_base,
+night_street, classroom; any other background stays flat.
+
+`--grade` lays one colour look over the frame: `warm`, `cool`, `muted`, `night`, `neon`, or `auto`
+(mostly sad leans muted, mostly happy leans warm, otherwise the set's own look). Captions stay ungraded.
+In a scene file the same options are `"sets": "layered"` and `"grade": "auto"`. Both add only a few
+percent to render time. Preview a set on its own with `python tools/sets.py bedroom 1080x1920 -o set.png`.
+
 ## Project layout
 | Path | What |
 |---|---|
@@ -60,6 +76,7 @@ python tools/analyze_clip.py clip.mp4 -o drafts/clip
 | `app.py` | Tkinter "Cartoon Maker" window |
 | `pipeline/` | Lip sync, motion, camera, captions, compositor, audio cleanup, voices |
 | `tools/build_character.py` | Procedural character and rig builder, with look rules |
+| `tools/sets.py` | Layered sets, drawn per canvas (`pipeline/backdrop.py` and `pipeline/grade.py` render them) |
 | `tools/analyze_clip.py` | Cuts, faces, speakers, beat, and a draft scene |
 | `tools/showcase.py` | Before/after layouts |
 | `characters/` | Character specs (`README.md` lists every option) |

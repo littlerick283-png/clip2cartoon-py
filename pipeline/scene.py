@@ -29,6 +29,10 @@ Scene file (JSON):
 }                                              # of everyone in one frame ("closeup_scale", default 1.0;
                                                # per character "background" for their own shot)
 Per character "lit": true keeps them at full brightness when they aren't speaking (a hype man).
+"sets": "layered" draws the background character's set in depth layers for this canvas (parallax,
+depth blur, the set's light on everyone); sets without a layered version stay flat.
+"grade": "auto" | "warm" | "cool" | "muted" | "night" | "neon" colour-grades the frame (auto follows
+the speakers' moods, else the set's suggestion). Both are off unless asked for.
 
 speakers.txt: one line per turn, "<start> <name>", each turn lasting until the next line.
 Times can be seconds (12.5) or m:ss (0:12.5). Lines starting with # are ignored.
@@ -374,6 +378,30 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
     else:
         bg = Image.new("RGB", (W, H), (30, 30, 35))
 
+    # phase 1 looks (opt-in): "sets": "layered" and/or "grade": "auto" | "warm" | ...
+    backdrop = None
+    if sc.get("sets") == "layered" and bg_spec and not Path(bg_spec).exists():
+        from pipeline.backdrop import Backdrop
+        backdrop = Backdrop.for_rig(resolve_character(bg_spec), (W, H))
+        if backdrop is None:
+            print("   layered sets: this background has no layered version yet; using the flat one")
+        else:
+            print(f"   layered set: {backdrop.kind} (parallax, depth blur, set lighting)")
+    from pipeline.grade import pick as pick_grade, saturate
+    all_moods = [m for c in chars for m, sp in zip(c["moods"], c["mine"]) if sp]
+    grader = pick_grade(sc.get("grade"), all_moods, backdrop.light.get("grade") if backdrop else None)
+    sat = grader.sat if grader is not None else 1.0
+    if grader is not None:
+        print(f"   colour grade: {grader.name}")
+    if backdrop is not None or grader is not None:
+        from pipeline.backdrop import light_rig
+        for c in chars:
+            light_rig(c["rig"], backdrop.light if backdrop is not None else None, sat)
+        if backdrop is not None:
+            backdrop.saturate(sat)
+        bg = saturate(bg, sat)
+    sdir = backdrop.shadow_dir if backdrop is not None else 1
+
     fg_scene = None  # optional full-frame prop layer (a shared table), from a character's foreground.png
     if sc.get("foreground"):
         p = Path(sc["foreground"])
@@ -412,7 +440,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     try:
         for f in range(n):
-            frame = bg.copy()
+            frame = backdrop.base(f, fps, cam[f] if cam is not None else None) if backdrop is not None else bg.copy()
             t = f / fps
             if monitor is not None:
                 monitor.draw(frame)
@@ -461,7 +489,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
                             c["placed"].cache[skey] = drop_shadow(img, max(4, W // 160))
                         sh = c["placed"].cache[skey]
                         off = max(6, W // 110)
-                        frame.paste(sh, (x + ox + off, y + dy + off // 2), sh)
+                        frame.paste(sh, (x + ox + sdir * off, y + dy + off // 2), sh)
                     frame.paste(img, (x + ox, y + dy), img)
                     if k_ == 0 and y + img.height >= H and dy < 0:
                         strip = img.crop((0, img.height - 1, img.width, img.height)).resize((img.width, -dy))
@@ -485,7 +513,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
                     g_, gsh = c["hdim"][gk]
                     off = max(6, W // 110)
                     simg, sx_, sy_ = c["tcache"].get(("sh",) + gk, gsh, gx, gy, (px, py), ang, pl.k * hs, pl.k * hs, (npx, npy), fast=True)
-                    frame.paste(simg, (sx_ + off, sy_ + off // 2), simg)
+                    frame.paste(simg, (sx_ + sdir * off, sy_ + off // 2), simg)
                     img, x, y = c["tcache"].get(gk, g_, gx, gy, (px, py), ang, pl.k * hs, pl.k * hs, (npx, npy))
                     frame.paste(img, (x, y), img)
                 if front_arm is not None:
@@ -496,8 +524,12 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
                     frame.paste(img, (x, y + slide), img)
             if fg_scene is not None:
                 frame.paste(fg_scene, (0, 0), fg_scene)
+            if backdrop is not None:
+                backdrop.draw_near(frame, cam[f] if cam is not None else None)
             if cam is not None:
                 frame = apply_camera(frame, cam[f])
+            if grader is not None:
+                frame = grader(frame)
             if captions is not None:
                 captions.draw(frame, f)
             proc.stdin.write(frame.tobytes())
