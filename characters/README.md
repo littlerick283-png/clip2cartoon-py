@@ -108,7 +108,13 @@ quick chuckle bobs. Use it like any mood: `[laugh]` in a script, `--base-mood la
 `"facial_hair"`: none | mustache | thin_mustache | stubble | goatee | van_dyke (goatee + thin
 mustache) | chinstrap | boxed (short trimmed beard + mustache) | beard | full (beard + mustache).
 Beards follow the actual face shape (round faces too), so they never stick out like a block.
-`"beard_size"` > 1 lets beard/full/goatee hang below the chin. Colour: `"hair_color"`.
+`"beard_size"` > 1 lets beard/full/goatee hang below the chin. Colour: `"hair_color"`, or
+`"beard_color"` for a beard that differs from the hair (grey beard, dark hair).
+
+## Suits, ears, ski masks
+`"vest"`: a waistcoat colour for a three-piece suit · `"tie_stripes": false`: a plain solid tie.
+`"ears": "small"`: small ears tucked close to the head.
+`"mask_holes": "skin"`: balaclava eye and mouth holes show the face instead of dark holes.
 
 ## Hair, patterns, jackets
 Hair: none, short, spiky, long, bun, curly, afro, swept, balding, powdered, **locs**,

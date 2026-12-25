@@ -27,7 +27,7 @@ DEFAULTS = {
     "head": "round",            # round | alien | robot
     "face": "round",            # round | oval | square | long | wide | heart | jowly | peanut (face shape, round heads)
     "skin": "#ffd6aa",
-    "ears": "auto",             # auto | none | human | round | pointy | floppy
+    "ears": "auto",             # auto | none | human | small | round | pointy | floppy
     "nose": "auto",             # auto | none | human | button | slits
     "snout": False,             # lighter muzzle patch (animals)
     "snout_color": None,
@@ -58,6 +58,7 @@ DEFAULTS = {
     "mask": "none",             # none | luchador (full head mask with a face panel and mouth hole) | balaclava (knit ski mask: eye holes, mouth hole)
     "mask_color": "#c8302c",
     "mask_accent": "#2f4fae",
+    "mask_holes": "dark",       # balaclava holes: dark | skin (the face shows through)
     "glasses_color": "#222222",
     "outfit": "tshirt",         # suit | tshirt | hoodie | army | robe (open, sequined, bare chest) | singlet | dress_shirt (no jacket, loosened tie) | polo | shirtless | colonial (brocade coat + lace cravat)
     "outfit_color": "#4682dc",
@@ -72,6 +73,8 @@ DEFAULTS = {
     "shirt_color": "#e1e8f0",
     "tie": False,
     "tie_color": "#be232d",
+    "tie_stripes": True,        # false: a plain solid tie
+    "vest": None,               # suit only: waistcoat colour for a three-piece (None = no vest)
     "pin": False,
     "pattern_colors": [],       # colours for tiedye/rainbow, e.g. ["#a8cce8", "#f4f8fc", "#7ab0dc"] (empty = built-in palette)
     "sleeve_color": None,       # arm colour override (useful with patterned outfits)
@@ -88,6 +91,7 @@ DEFAULTS = {
     "podium_style": "rally",    # rally (white with bunting) | press (dark, cluster of news mics) | briefing (wood, two thin mics, plain emblem) | table (long metal table across the frame)
     "build": 1.0,               # body width: 1.0 normal, 1.25 burly, 0.85 slim
     "beard_size": 1.0,          # bigger/fuller beard, e.g. 1.35
+    "beard_color": None,        # facial hair colour when it differs from the hair (None = hair_color)
     "hat_text": "",             # text printed on the front of the hat
     "hat_text_color": "#f2f2f2",
     "pompom": True,             # beanie pompom
@@ -297,6 +301,7 @@ class Character:
         nb = s["neutral_brows"]
         self.neutral_brows = (self.eye_style in ("round", "dot", "robot")) if nb == "auto" else bool(nb)
         self.hair_c = rgb(s["hair_color"])
+        self.beard_c = rgb(s["beard_color"]) if s.get("beard_color") else self.hair_c
         self.brow_c = rgb(s["brow_color"], shade(self.hair_c, 0.55) if s["hair"] != "none" else shade(self.skin, 0.55))
         if self.eye_style == "robot":
             self.brow_c = rgb(s["brow_color"], rgb(s["eye_color"]))
@@ -738,11 +743,18 @@ class Character:
             d.polygon(P.pts(1080, 700, 980, 930, 1110, 820), fill=dark, outline=OUTLINE, width=max(1, sw // 2))
             d.polygon(P.pts(900, 700, 960, 735, 925, 760), fill=sc, outline=OUTLINE, width=max(1, sw // 2))
             d.polygon(P.pts(1020, 700, 960, 735, 995, 760), fill=sc, outline=OUTLINE, width=max(1, sw // 2))
+            if s.get("vest"):  # waistcoat filling the lower V, with a small shirt V above it
+                vc = rgb(s["vest"])
+                d.polygon(P.pts(892, 765, 1028, 765, 960, 902), fill=vc, outline=OUTLINE, width=max(1, sw // 2))
+                d.polygon(P.pts(922, 765, 998, 765, 960, 830), fill=sc, outline=OUTLINE, width=max(1, sw // 2))
+                for yy in (845, 875):
+                    d.ellipse(P.box(953, yy - 6, 967, yy + 6), fill=shade(vc, 0.6))
             if s["tie"]:
                 tc = rgb(s["tie_color"])
                 d.polygon(P.pts(942, 735, 978, 735, 990, 900, 960, 940, 930, 900), fill=tc, outline=OUTLINE)
-                for yy in range(755, 920, 30):
-                    d.line(P.pts(935, yy + 10, 985, yy - 6), fill=mix(tc, WHITE, 0.85), width=P.l(4))
+                if s.get("tie_stripes", True):
+                    for yy in range(755, 920, 30):
+                        d.line(P.pts(935, yy + 10, 985, yy - 6), fill=mix(tc, WHITE, 0.85), width=P.l(4))
                 d.polygon(P.pts(944, 722, 976, 722, 978, 745, 942, 745), fill=tc, outline=OUTLINE)
         elif s["outfit"] == "hoodie":
             d.rounded_rectangle(P.box(620, 705, 1300, 1300), radius=P.l(170), fill=oc, outline=OUTLINE, width=sw)
@@ -1110,6 +1122,9 @@ class Character:
         for side in (-1, 1):
             if e == "human" and not back:
                 d.ellipse(P.box(960 + side * hw * 1.0 - 24, cy - 40, 960 + side * hw * 1.0 + 24, cy + 45), fill=self.skin, outline=OUTLINE, width=sw)
+            elif e == "small" and not back:  # tucked in close to the head
+                ex = 960 + side * hw * 0.97
+                d.ellipse(P.box(ex - 16, cy - 26, ex + 16, cy + 30), fill=self.skin, outline=OUTLINE, width=sw)
             elif e == "round" and back:
                 ex, ey = 960 + side * hw * 0.78, g["top"] + 25
                 d.ellipse(P.box(ex - 62, ey - 62, ex + 62, ey + 62), fill=self.skin, outline=OUTLINE, width=sw)
@@ -1182,7 +1197,7 @@ class Character:
             ribs.putalpha(ImageChops.multiply(ribs.getchannel("A"), shape.getchannel("A").filter(ImageFilter.MinFilter(9))))
             d._image.alpha_composite(ribs) if d._image.mode == "RGBA" else None
             ey, dx, rx, ry = g["eye_y"], g["eye_dx"], g["erx"], g["ery"]
-            hole = (26, 24, 30)
+            hole = self.skin if s.get("mask_holes") == "skin" else (26, 24, 30)
             for side in (-1, 1):  # eye holes: one wide slot per eye, rolled knit edge
                 ex = 960 + side * dx
                 d.ellipse(P.box(ex - rx * 1.45, ey - ry * 1.15, ex + rx * 1.45, ey + ry * 1.05), fill=hole, outline=shade(mc, 0.7), width=P.l(9))
@@ -1893,12 +1908,12 @@ class Character:
             for side in (-1, 1):
                 pts = [960 + side * 4, mt + 2, 960 + side * mw * 0.7, mt - 8, 960 + side * mw * 1.35, mt + 8,
                        960 + side * mw * 1.25, mt + 22, 960 + side * mw * 0.6, mt + 18, 960 + side * 4, mt + 20]
-                d.polygon(P.pts(*pts), fill=self.hair_c, outline=OUTLINE, width=max(1, sw // 2))
+                d.polygon(P.pts(*pts), fill=self.beard_c, outline=OUTLINE, width=max(1, sw // 2))
         elif fh in ("thin_mustache", "van_dyke"):
             mt = top_lip - 14
             for side in (-1, 1):
                 d.line(P.pts(960 + side * 6, mt, 960 + side * mw * 0.6, mt - 4, 960 + side * mw * 1.15, mt + 6),
-                       fill=self.hair_c, width=P.l(9), joint="curve")
+                       fill=self.beard_c, width=P.l(9), joint="curve")
         return img
 
     JAW_HAIR = ("stubble", "goatee", "van_dyke", "chinstrap", "boxed", "beard", "full")
@@ -1939,23 +1954,23 @@ class Character:
 
         if fh == "stubble":
             a = region(ey + 55, my - 52, p=2.0).filter(ImageFilter.GaussianBlur(self.L(10))).point(lambda v: int(v * 0.42))
-            col = mix(self.hair_c, self.skin, 0.25)
+            col = mix(self.beard_c, self.skin, 0.25)
         elif fh in ("goatee", "van_dyke"):
             r = P.new()
             ImageDraw.Draw(r).ellipse(P.box(960 - mw * 1.05, my + 18, 960 + mw * 1.05, chin + 30 + 30 * (bs - 1)), fill=WHITE)
             a = ImageChops.multiply(r.getchannel("A"), mask) if bs <= 1.05 else r.getchannel("A")
-            col = self.hair_c
+            col = self.beard_c
         elif fh == "chinstrap":
             full = region(ey + 30, chin - 30)
             inner = mask.filter(ImageFilter.MinFilter(self.L(34) | 1))
             a = ImageChops.subtract(full, inner)
-            col = self.hair_c
+            col = self.beard_c
         elif fh == "boxed":
             a = region(ey + 45, my + 14)
-            col = self.hair_c
+            col = self.beard_c
         else:  # beard / full
             a = region(ey + 25, my + 4, below=max(0.0, (bs - 1.0)) * 260)
-            col = self.hair_c
+            col = self.beard_c
         layer = Image.new("RGBA", head.size, col + (0,))
         layer.putalpha(a)
         if fh == "stubble":  # speckle so it reads as stubble, not a shadow
