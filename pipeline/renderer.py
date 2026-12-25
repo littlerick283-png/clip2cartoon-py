@@ -125,7 +125,7 @@ def render_video(
     gesture_rate: str = "calm",
     idle_pose: str | None = None,
     beats: list | None = None,
-    sets: str = "flat",
+    sets: str = "layered",
     grade: str | None = None,
 ):
     rig = Rig(rig_dir)

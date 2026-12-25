@@ -29,10 +29,11 @@ Scene file (JSON):
 }                                              # of everyone in one frame ("closeup_scale", default 1.0;
                                                # per character "background" for their own shot)
 Per character "lit": true keeps them at full brightness when they aren't speaking (a hype man).
-"sets": "layered" draws the background character's set in depth layers for this canvas (parallax,
-depth blur, the set's light on everyone); sets without a layered version stay flat.
+"sets": "layered" (the default) draws the background character's set in depth layers for this canvas
+(parallax, depth blur, the set's light on everyone); sets without a layered version stay flat.
+"sets": "flat" keeps the legacy single background image.
 "grade": "auto" | "warm" | "cool" | "muted" | "night" | "neon" colour-grades the frame (auto follows
-the speakers' moods, else the set's suggestion). Both are off unless asked for.
+the speakers' moods, else the set's suggestion). Off unless asked for.
 
 speakers.txt: one line per turn, "<start> <name>", each turn lasting until the next line.
 Times can be seconds (12.5) or m:ss (0:12.5). Lines starting with # are ignored.
@@ -380,7 +381,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
 
     # phase 1 looks (opt-in): "sets": "layered" and/or "grade": "auto" | "warm" | ...
     backdrop = None
-    if sc.get("sets") == "layered" and bg_spec and not Path(bg_spec).exists():
+    if sc.get("sets", "layered") == "layered" and bg_spec and not Path(bg_spec).exists():
         from pipeline.backdrop import Backdrop
         backdrop = Backdrop.for_rig(resolve_character(bg_spec), (W, H))
         if backdrop is None:

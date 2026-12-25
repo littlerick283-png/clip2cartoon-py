@@ -111,7 +111,7 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                        camera: str = "auto", shake: bool = False,
                        gesture_at: list | None = None, gestures_auto: bool = True, gesture_rate: str = "calm",
                        idle_pose: str | None = None, beat_sync: bool = False, clean: str = "clean",
-                       sets: str = "flat", grade: str = "none") -> dict:
+                       sets: str = "layered", grade: str = "none") -> dict:
     t0 = time.time()
     rig = Rig(rig_dir)
     with tempfile.TemporaryDirectory() as tmp:
@@ -205,9 +205,10 @@ def main() -> None:
     ap.add_argument("--phonetic", action="store_true", help="Phonetic lip sync (non-English speech)")
     ap.add_argument("--seed", type=int, default=42, help="Blink pattern")
     ap.add_argument("--no-squash", action="store_true")
-    ap.add_argument("--sets", choices=["flat", "layered"], default="flat",
-                    help="layered: depth-layered set drawn for this canvas, with parallax and set lighting "
-                         "(bedroom, studio, desert_base, night_street, classroom)")
+    ap.add_argument("--sets", choices=["layered", "flat"], default="layered",
+                    help="layered (default): depth-layered set drawn for this canvas, with parallax and set lighting "
+                         "(bedroom, studio, desert_base, night_street, classroom; others stay flat). "
+                         "flat: the legacy single background image")
     ap.add_argument("--grade", choices=["none", "auto", "warm", "cool", "muted", "night", "neon"], default="none",
                     help="Colour grade over the whole frame; auto follows the story's mood, else the set's look")
     a = ap.parse_args()
