@@ -1,0 +1,13 @@
+{
+ "face": "oval",
+ "skin": "#f3d3bb",
+ "hair": "swept",
+ "hair_color": "#7a5432",
+ "outfit": "dress_shirt",
+ "shirt_color": "#bcd3ea",
+ "tie": true,
+ "tie_color": "#2a2e4a",
+ "rest_mouth": "smile",
+ "background": "classroom",
+ "name": "debate_student"
+}

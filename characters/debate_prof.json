@@ -1,0 +1,17 @@
+{
+ "face": "oval",
+ "skin": "#e9c3a6",
+ "hair": "balding",
+ "hair_color": "#3a2e26",
+ "glasses": "round",
+ "facial_hair": "boxed",
+ "beard_color": "#5a524c",
+ "outfit": "suit",
+ "outfit_color": "#18181c",
+ "shirt_color": "#f2f2f2",
+ "tie": false,
+ "rest_mouth": "flat",
+ "wrinkles": true,
+ "background": "classroom",
+ "name": "debate_prof"
+}
