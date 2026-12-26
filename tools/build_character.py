@@ -62,7 +62,7 @@ DEFAULTS = {
     "glasses_color": "#222222",
     "outfit": "tshirt",         # suit | tshirt | hoodie | army | robe (open, sequined, bare chest) | singlet | dress_shirt (no jacket, loosened tie) | polo | shirtless | colonial (brocade coat + lace cravat)
     "outfit_color": "#4682dc",
-    "outfit_pattern": "none",   # none | tiedye | plaid | rainbow | argyle | stripes | pinstripe | polka (on the outfit colour areas)
+    "outfit_pattern": "none",   # none | tiedye | plaid | rainbow | argyle | stripes | pinstripe | polka | confetti (on the outfit colour areas)
     "jacket": "none",           # none | open (an open jacket over the outfit)
     "jacket_color": "#2a2a30",
     "robe_inner": None,         # robe outfit: colour of a T-shirt under the robe (None = bare chest)
@@ -696,6 +696,14 @@ class Character:
                     for col in range(0, 30):
                         x0, y0 = col * 70 + (35 if row % 2 else 0), 680 + row * 60
                         dp.ellipse(P.box(x0 - 15, y0 - 15, x0 + 15, y0 + 15), fill=c1)
+        elif kind == "confetti":   # loud party jacket: dense multicolour dots of mixed sizes
+            cols = [rgb(c, (200, 200, 200)) for c in self.s.get("pattern_colors") or []] or \
+                [(232, 62, 70), (250, 196, 40), (60, 160, 230), (70, 190, 110), (240, 120, 40), (150, 90, 200), (250, 250, 250)]
+            rng = random.Random(7)
+            for _ in range(1500):
+                x0, y0 = rng.uniform(0, 1920), rng.uniform(600, 1300)
+                r_ = rng.choice((9, 12, 15, 19))
+                dp.ellipse(P.box(x0 - r_, y0 - r_, x0 + r_, y0 + r_), fill=rng.choice(cols))
         elif kind == "tiedye":
             cols = [rgb(c, (200, 200, 200)) for c in self.s.get("pattern_colors") or []] or \
                 [(240, 200, 40), (230, 60, 50), (250, 140, 40), (250, 230, 120), (220, 40, 90)]

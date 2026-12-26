@@ -1,0 +1,23 @@
+{
+ "name": "ring_caller",
+ "face": "oval",
+ "skin": "#e8c29e",
+ "hair": "swept",
+ "hair_color": "#17141a",
+ "brow_color": "#17141a",
+ "glasses": "round",
+ "glasses_color": "#2a2a2e",
+ "eye_shape": "narrow",
+ "outfit": "suit",
+ "outfit_color": "#151519",
+ "shirt_color": "#f4f4f2",
+ "tie": true,
+ "tie_color": "#2a2c36",
+ "tie_stripes": false,
+ "prop": "mic",
+ "rest_mouth": "flat",
+ "background": "ring",
+ "podium": true,
+ "podium_style": "table",
+ "podium_color": "#8a5a36"
+}

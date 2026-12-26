@@ -26,6 +26,8 @@ def main():
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("-t", "--transcript", help="Script .txt or .srt (else subtitles inside the video)")
     ap.add_argument("--no-captions", action="store_true")
+    ap.add_argument("--translated", action="store_true",
+                    help="the script is a translation: use it for captions only, not to guide the lip sync")
     ap.add_argument("--caption-pos", choices=["bottom", "middle", "top"], default="bottom")
     ap.add_argument("--clean-audio", choices=["restore", "clean", "light", "off"], default="clean",
                     help="Fix old/bad audio: restore (old tape, pops), clean (default), light (music), off")
@@ -45,7 +47,7 @@ def main():
         print(f"2. Lip sync ({duration:.1f}s)...")
         tr = load_transcript(a.transcript, media_path=a.audio)
         mouths, engine = generate_mouth_timeline(wav, len(volumes), fps=a.fps, volumes=volumes,
-                                                 dialog_text=tr.plain_text() if tr else None)
+                                                 dialog_text=tr.plain_text() if tr and not a.translated else None)
         print(f"   engine: {engine}")
         cap = None
         if tr and not a.no_captions:

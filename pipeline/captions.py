@@ -287,11 +287,11 @@ class CaptionRenderer:
     def _txt(self, w: Word) -> str:
         return w.text.upper() if self.style.uppercase else w.text
 
-    POP = (1.12, 1.07, 1.03)   # active word scale on its first frames, then 1.0
+    POP = (1.08, 1.05, 1.02)   # active word scale on its first frames, then 1.0
 
     def _render(self, page: int, active: int, step: int = 99):
         idxs = self.pages[page]
-        font, sp = self.font, self.font_size * 0.28
+        font, sp = self.font, self.font_size * (0.36 if self.style.polish else 0.28)
         widths = [font.getlength(self._txt(self.words[i])) for i in idxs]
         total = sum(widths) + sp * (len(idxs) - 1)
         # wrap to two lines if too wide

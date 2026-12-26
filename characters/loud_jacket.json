@@ -1,0 +1,119 @@
+{
+ "name": "loud_jacket",
+ "face": "wide",
+ "skin": "#e6bf9a",
+ "hair": "curly",
+ "hair_color": "#1b1714",
+ "brow_color": "#1b1714",
+ "brow_size": 1.3,
+ "outfit": "suit",
+ "outfit_color": "#1c1c22",
+ "outfit_pattern": "confetti",
+ "sleeve_color": "#23233a",
+ "shirt_color": "#f6f6f4",
+ "build": 1.2,
+ "rest_mouth": "smile",
+ "extras": [
+  {
+   "shape": "polygon",
+   "anchor": "neck",
+   "offset": [
+    0,
+    34
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -80,
+     -42
+    ],
+    [
+     -80,
+     42
+    ]
+   ],
+   "color": "#d8232c"
+  },
+  {
+   "shape": "polygon",
+   "anchor": "neck",
+   "offset": [
+    0,
+    34
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     80,
+     -42
+    ],
+    [
+     80,
+     42
+    ]
+   ],
+   "color": "#d8232c"
+  },
+  {
+   "shape": "circle",
+   "anchor": "neck",
+   "offset": [
+    0,
+    34
+   ],
+   "size": [
+    34,
+    34
+   ],
+   "color": "#b81c24"
+  },
+  {
+   "shape": "line",
+   "anchor": "ear_right",
+   "offset": [
+    -4,
+    30
+   ],
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -60,
+     70
+    ],
+    [
+     -120,
+     92
+    ]
+   ],
+   "color": "#26262a",
+   "width": 6,
+   "outline": false
+  },
+  {
+   "shape": "circle",
+   "anchor": "ear_right",
+   "offset": [
+    -124,
+    122
+   ],
+   "size": [
+    18,
+    18
+   ],
+   "color": "#26262a"
+  }
+ ],
+ "background": "ring",
+ "podium": true,
+ "podium_style": "table",
+ "podium_color": "#8a5a36"
+}
