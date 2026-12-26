@@ -1,0 +1,19 @@
+{
+ "name": "news_anchor",
+ "face": "oval",
+ "skin": "#f0cdb4",
+ "hair": "swept",
+ "hair_color": "#231c1a",
+ "brow_color": "#231c1a",
+ "lashes": true,
+ "outfit": "suit",
+ "outfit_color": "#16161a",
+ "shirt_color": "#202024",
+ "tie": false,
+ "build": 0.9,
+ "rest_mouth": "flat",
+ "podium": true,
+ "podium_style": "table",
+ "podium_color": "#20304a",
+ "background": "characters/backgrounds/news_portrait.png"
+}

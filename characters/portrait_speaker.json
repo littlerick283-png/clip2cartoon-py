@@ -1,0 +1,19 @@
+{
+ "name": "portrait_speaker",
+ "face": "jowly",
+ "skin": "#ecc4a8",
+ "hair": "swept",
+ "hair_color": "#e4e2de",
+ "brow_color": "#bcb8b2",
+ "glasses": "round",
+ "wrinkles": true,
+ "outfit": "suit",
+ "outfit_color": "#22252e",
+ "shirt_color": "#f4f4f2",
+ "tie": true,
+ "tie_color": "#b5452c",
+ "build": 1.2,
+ "rest_mouth": "smile",
+ "background": "plain",
+ "bg_color": "#3a2e26"
+}
