@@ -1,0 +1,23 @@
+{
+ "name": "lil_rick",
+ "face": "wide",
+ "skin": "#efc5a6",
+ "hair": "none",
+ "hat": "beanie",
+ "hat_color": "#151517",
+ "hat_text": "LIL RICK",
+ "hat_text_color": "#f2f2f2",
+ "pompom": false,
+ "facial_hair": "full",
+ "beard_color": "#bc5c2c",
+ "beard_size": 1.35,
+ "brow_color": "#a64f28",
+ "eye_color": "#4a6a7a",
+ "outfit": "hoodie",
+ "outfit_color": "#19191c",
+ "build": 1.3,
+ "prop": "phone",
+ "rest_mouth": "flat",
+ "background": "corner_store",
+ "hat_accent": "#1e1e22"
+}

@@ -1,0 +1,15 @@
+{
+ "name": "store_guard",
+ "face": "square",
+ "skin": "#c08a64",
+ "hair": "buzz",
+ "hair_color": "#1e1a18",
+ "facial_hair": "mustache",
+ "outfit": "army",
+ "camo": false,
+ "outfit_color": "#c9b48e",
+ "badge": "SECURITY",
+ "badge_color": "#3a4a6a",
+ "rest_mouth": "flat",
+ "background": "corner_store"
+}
