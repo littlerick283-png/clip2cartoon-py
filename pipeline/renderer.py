@@ -131,8 +131,8 @@ def render_video(
     beats: list | None = None,
     sets: str = "layered",
     grade: str | None = "auto",
-    life: bool = False,
-    finish: bool = False,
+    life: bool = True,
+    finish: bool = True,
 ):
     rig = Rig(rig_dir)
     backdrop = None

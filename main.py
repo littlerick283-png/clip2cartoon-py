@@ -112,7 +112,7 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                        gesture_at: list | None = None, gestures_auto: bool = True, gesture_rate: str = "calm",
                        idle_pose: str | None = None, beat_sync: bool = False, clean: str = "clean",
                        sets: str = "layered", grade: str = "auto",
-                       life: bool = False, finish: bool = False) -> dict:
+                       life: bool = True, finish: bool = True) -> dict:
     t0 = time.time()
     rig = Rig(rig_dir)
     with tempfile.TemporaryDirectory() as tmp:
@@ -216,10 +216,10 @@ def main() -> None:
     ap.add_argument("--grade", choices=["auto", "none", "warm", "cool", "muted", "night", "neon"], default="auto",
                     help="Colour grade over the whole frame. auto (default) follows the story's mood, else the "
                          "set's look; none turns grading off")
-    ap.add_argument("--life", choices=["off", "on"], default="off",
+    ap.add_argument("--life", choices=["off", "on"], default="on",
                     help="on: mood-aware breathing, swinging neck chains, and a camera that opens wide, then "
                          "makes one slow push per beat (a short hold before big reactions)")
-    ap.add_argument("--finish", choices=["off", "on"], default="off",
+    ap.add_argument("--finish", choices=["off", "on"], default="on",
                     help="on: soft vignette, fine film grain, bloom on set lights, caption shadow and word pop")
     a = ap.parse_args()
 

@@ -36,7 +36,7 @@ Per character "lit": true keeps them at full brightness when they aren't speakin
 the speakers' moods, else the set's suggestion). "auto" is the default; "none" turns it off.
 "life": true adds mood-aware breathing, swinging neck chains and a camera that opens wide and makes
 one slow push per beat. "finish": true adds vignette, film grain, bloom on set lights and caption
-polish (shadow, word pop). Both are off unless asked for.
+polish (shadow, word pop). Both are on by default; set them to false to turn them off.
 
 speakers.txt: one line per turn, "<start> <name>", each turn lasting until the next line.
 Times can be seconds (12.5) or m:ss (0:12.5). Lines starting with # are ignored.
@@ -405,7 +405,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
             backdrop.saturate(sat)
         bg = saturate(bg, sat)
     sdir = backdrop.shadow_dir if backdrop is not None else 1
-    life, finish = bool(sc.get("life", False)), bool(sc.get("finish", False))
+    life, finish = bool(sc.get("life", True)), bool(sc.get("finish", True))
     if finish and backdrop is not None:
         backdrop.add_bloom()
     if life:   # mood-aware breathing per character; neck chains that swing a beat behind

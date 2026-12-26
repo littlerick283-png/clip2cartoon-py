@@ -69,7 +69,7 @@ leans warm, otherwise the set's own look), `warm`, `cool`, `muted`, `night`, `ne
 off. Captions stay ungraded. In a scene file the same options are `"sets": "flat"` and `"grade": "none"`. Both add only a few
 percent to render time. Preview a set on its own with `python tools/sets.py bedroom 1080x1920 -o set.png`.
 
-### Life and finish (phase 2, opt-in)
+### Life and finish (phase 2, both on by default)
 ```bash
 python main.py clip.mp4 -c rent_rapper --life on --finish on
 ```
@@ -81,7 +81,7 @@ settles in 2 seconds, then makes one slow 7% push on the strongest moment roughl
 `--finish on`: a soft vignette and fine film grain (both done inside the encoder, so they cost
 almost nothing), a soft bloom around the set's brightest lights, and caption polish: a soft
 shadow under the words and a small pop on each new word. In a scene file: `"life": true`,
-`"finish": true`. Measured cost: about 2% (one character) to 7% (two-person scene).
+`"finish": true`. Both are on by default: use `--life off` / `--finish off` (or `false` in a scene file) for the plain look. Measured cost: about 2% (one character) to 7% (two-person scene).
 
 ## Project layout
 | Path | What |
