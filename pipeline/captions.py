@@ -233,6 +233,7 @@ class CaptionStyle:
     highlight: tuple = (255, 216, 77)
     stroke: tuple = (0, 0, 0)
     font_path: str | None = None
+    polish: bool = False            # phase 2: soft shadow under the words, small pop on each new word
 
 
 def build_pages(words: list[Word], style: CaptionStyle) -> list[list[int]]:
@@ -286,7 +287,9 @@ class CaptionRenderer:
     def _txt(self, w: Word) -> str:
         return w.text.upper() if self.style.uppercase else w.text
 
-    def _render(self, page: int, active: int):
+    POP = (1.12, 1.07, 1.03)   # active word scale on its first frames, then 1.0
+
+    def _render(self, page: int, active: int, step: int = 99):
         idxs = self.pages[page]
         font, sp = self.font, self.font_size * 0.28
         widths = [font.getlength(self._txt(self.words[i])) for i in idxs]
@@ -301,23 +304,54 @@ class CaptionRenderer:
         img_w = int(min(self.W, max(sum(widths[k] for k in ln) + sp * (len(ln) - 1) for ln in lines) + pad * 2))
         img = Image.new("RGBA", (img_w, line_h * len(lines) + pad * 2), (0, 0, 0, 0))
         d = ImageDraw.Draw(img)
+        pop = None
         for li, ln in enumerate(lines):
             lw = sum(widths[k] for k in ln) + sp * (len(ln) - 1)
             x = (img_w - lw) / 2
             for k in ln:
                 wi = idxs[k]
                 col = self.style.highlight if wi == active else self.style.color
-                d.text((x, pad + li * line_h), self._txt(self.words[wi]), font=font, fill=col,
-                       stroke_width=self.stroke, stroke_fill=self.style.stroke)
+                if self.style.polish and wi == active and step < len(self.POP):
+                    bb = font.getbbox(self._txt(self.words[wi]), stroke_width=self.stroke)
+                    pop = (x + (bb[0] + bb[2]) / 2, pad + li * line_h + (bb[1] + bb[3]) / 2, wi, col)
+                else:
+                    d.text((x, pad + li * line_h), self._txt(self.words[wi]), font=font, fill=col,
+                           stroke_width=self.stroke, stroke_fill=self.style.stroke)
                 x += widths[k] + sp
+        if self.style.polish:
+            img = self._polish(img, pop, step)
         yfrac = {"bottom": 0.80, "middle": 0.55, "top": 0.12}.get(self.style.position, 0.80)
         pos = ((self.W - img.width) // 2, int(self.H * yfrac - img.height / 2))
         return img, pos
+
+    def _polish(self, img, pop, step):
+        """Pad the caption, draw the popping word bigger, and lay a soft shadow under it all."""
+        from PIL import ImageFilter
+        m = self.stroke * 4
+        big = Image.new("RGBA", (img.width + 2 * m, img.height + 2 * m), (0, 0, 0, 0))
+        big.paste(img, (m, m))
+        if pop is not None:
+            cx, cy, wi, col = pop
+            f2 = load_font(int(self.font_size * self.POP[step]), self.style.font_path)
+            txt = self._txt(self.words[wi])
+            bb = f2.getbbox(txt, stroke_width=self.stroke)   # centre the bigger word on the same spot
+            ImageDraw.Draw(big).text((cx + m - (bb[0] + bb[2]) / 2, cy + m - (bb[1] + bb[3]) / 2), txt, font=f2,
+                                     fill=col, stroke_width=self.stroke, stroke_fill=self.style.stroke)
+        a = big.getchannel("A").filter(ImageFilter.GaussianBlur(self.stroke * 1.4)).point(lambda v: v * 115 // 255)
+        sh = Image.new("RGBA", big.size, (0, 0, 0, 0))
+        sh.putalpha(a)
+        out = Image.new("RGBA", big.size, (0, 0, 0, 0))
+        out.paste(sh, (0, self.stroke))
+        out.alpha_composite(big)
+        return out
 
     def draw(self, frame: Image.Image, f: int) -> None:
         if f >= len(self.lookup) or self.lookup[f] is None:
             return
         key = self.lookup[f]
+        if self.style.polish:
+            step = f - int(self.words[key[1]].start * self.fps)
+            key = key + (min(step, 99) if step < len(self.POP) else 99,)
         if key not in self.cache:
             self.cache[key] = self._render(*key)
         img, pos = self.cache[key]

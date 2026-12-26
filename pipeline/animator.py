@@ -22,9 +22,10 @@ def generate_blink_timeline(total_frames: int, fps: int = 30, seed: int = 42) ->
 
 
 def calculate_y_offset(volume: float, frame: int, fps: int = 30,
-                       max_bounce_px: int = 12, breathe_px: float = 3.0) -> int:
-    """Upward bounce from speech energy, plus a slow idle 'breathing' bob."""
-    breathe = math.sin(2 * math.pi * frame / (fps * 3.5)) * breathe_px
+                       max_bounce_px: int = 12, breathe_px: float = 3.0, breath: float | None = None) -> int:
+    """Upward bounce from speech energy, plus a slow idle 'breathing' bob.
+    breath: a value from life.breath_timeline (mood-aware) instead of the fixed 3.5 s sine."""
+    breathe = (math.sin(2 * math.pi * frame / (fps * 3.5)) if breath is None else breath) * breathe_px
     speech = 0.0 if volume < 0.08 else volume * max_bounce_px
     return -round(speech + breathe)
 

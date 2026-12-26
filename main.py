@@ -111,7 +111,8 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                        camera: str = "auto", shake: bool = False,
                        gesture_at: list | None = None, gestures_auto: bool = True, gesture_rate: str = "calm",
                        idle_pose: str | None = None, beat_sync: bool = False, clean: str = "clean",
-                       sets: str = "layered", grade: str = "auto") -> dict:
+                       sets: str = "layered", grade: str = "auto",
+                       life: bool = False, finish: bool = False) -> dict:
     t0 = time.time()
     rig = Rig(rig_dir)
     with tempfile.TemporaryDirectory() as tmp:
@@ -149,6 +150,9 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
             print(f"   moods: {', '.join(used) if used else 'neutral only'}")
         cap = None
         if captions and tr and tr.words:
+            if finish:
+                from dataclasses import replace as _dc_replace
+                caption_style = _dc_replace(caption_style or CaptionStyle(), polish=True)
             cap = CaptionRenderer(tr.words, rig.size, fps, caption_style)
             print(f"   captions: {len(cap.pages)} lines")
 
@@ -162,7 +166,7 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                      fps=fps, bg_image=bg_image, squash=squash, mood_timeline=mood_tl, captions=cap,
                      bg_schedule=background_schedule(bg_at, rig.size) if bg_at else None,
                      camera=camera, shake=shake, gesture_at=gesture_at, gestures_auto=gestures_auto, gesture_rate=gesture_rate,
-                     idle_pose=idle_pose, beats=beats, sets=sets, grade=grade)
+                     idle_pose=idle_pose, beats=beats, sets=sets, grade=grade, life=life, finish=finish)
 
     elapsed = time.time() - t0
     print(f"Done! Saved to {output_mp4}  ({elapsed:.1f}s for {duration:.1f}s of audio)")
@@ -212,6 +216,11 @@ def main() -> None:
     ap.add_argument("--grade", choices=["auto", "none", "warm", "cool", "muted", "night", "neon"], default="auto",
                     help="Colour grade over the whole frame. auto (default) follows the story's mood, else the "
                          "set's look; none turns grading off")
+    ap.add_argument("--life", choices=["off", "on"], default="off",
+                    help="on: mood-aware breathing, swinging neck chains, and a camera that opens wide, then "
+                         "makes one slow push per beat (a short hold before big reactions)")
+    ap.add_argument("--finish", choices=["off", "on"], default="off",
+                    help="on: soft vignette, fine film grain, bloom on set lights, caption shadow and word pop")
     a = ap.parse_args()
 
     audio = Path(a.audio)
@@ -225,7 +234,7 @@ def main() -> None:
                        camera=a.camera, shake=a.shake,
                        gesture_at=parse_gestures(a.gesture_at), gestures_auto=not a.no_auto_gestures, gesture_rate=a.gestures,
                        idle_pose=a.idle_pose, beat_sync=a.beat_sync, clean=a.clean_audio,
-                       sets=a.sets, grade=a.grade)
+                       sets=a.sets, grade=a.grade, life=a.life == "on", finish=a.finish == "on")
 
 
 if __name__ == "__main__":

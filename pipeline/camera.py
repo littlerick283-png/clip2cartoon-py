@@ -31,7 +31,8 @@ def _ease(p: float) -> float:
 
 def plan_camera(volumes: list[float], fps: int, size: tuple[int, int],
                 focus=None, style: str = "auto", shake: bool = False,
-                shots: list[tuple[float, float, float]] | None = None, seed: int = 3):
+                shots: list[tuple[float, float, float]] | None = None, seed: int = 3,
+                life: bool = False, moods: list[str] | None = None):
     """Per-frame camera: list of (zoom, centre_x, centre_y, shake_dx, shake_dy).
 
     focus(f) -> (x, y) of the face to push toward (default: upper middle of frame).
@@ -67,6 +68,14 @@ def plan_camera(volumes: list[float], fps: int, size: tuple[int, int],
                 cool = int(0.3 * fps)
             cool -= 1
 
+    push_max = punch_max * punch_k
+    if life and style != "calm":
+        # phase 2: one slow, deliberate push per beat (the strongest moment, ~12 s apart),
+        # with a short hold before big reactions, instead of a push on every loud jump
+        from pipeline.life import emphasis_beats
+        punches = [f + round(d * fps) for f, d in emphasis_beats(volumes, fps, moods)]
+        push_max = {"auto": 0.07, "lively": 0.09, "wild": 0.12}.get(style, 0.07)
+
     shot_frames = sorted((int(t * fps), z, fx, fy) for t, z, fx, fy in (shots or []))
     out = []
     si = -1
@@ -86,6 +95,8 @@ def plan_camera(volumes: list[float], fps: int, size: tuple[int, int],
 
         # punch-in: snappy for lively/wild; a slow gentle push for auto
         tin, hold, tout = (0.15, 0.45, 0.9) if style in ("lively", "wild") else (0.5, 1.0, 1.6)
+        if life:
+            tin, hold, tout = (0.8, 1.2, 1.6)
         amt = 0.0
         for p0 in punches:
             d = (f - p0) / fps
@@ -94,9 +105,12 @@ def plan_camera(volumes: list[float], fps: int, size: tuple[int, int],
                 amt = max(amt, a)
         if amt > 0:
             fxp, fyp = focus(f)
-            z *= 1 + punch_max * punch_k * amt
+            z *= 1 + push_max * amt
             cx += (fxp - cx) * 0.45 * amt
             cy += (fyp - cy) * 0.45 * amt
+
+        if life and si < 0 and t < 2.0:   # story framing: open a touch wider, settle in 2 s
+            z = 1 + (z - 1) * _ease(t / 2.0)
 
         # shake: ~0.35 s, decaying, random direction each frame
         sdx = sdy = 0.0

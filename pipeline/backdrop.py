@@ -40,11 +40,23 @@ class Backdrop:
         self.far = Image.open(set_dir / "far.png").convert("RGB")
         self.mid = _Piece(Image.open(set_dir / "mid.png").convert("RGBA")) if (set_dir / "mid.png").exists() else None
         self.near = _Piece(Image.open(set_dir / "near.png").convert("RGBA")) if (set_dir / "near.png").exists() else None
+        self.bloom = None
         self.glows = []
         for i, p in enumerate(sorted(set_dir.glob("glow_*.png"))):
             pc = _Piece(Image.open(p).convert("RGBA"))
             if pc.img.getbbox():
                 self.glows.append((pc, pc.img.getchannel("A"), i * math.pi + 0.7 * i, {}))
+
+    def add_bloom(self) -> None:
+        """Phase 2 finish: soft glow around the set's brightest lights, on the mid plane."""
+        from pipeline.finish import bloom_layer
+        flat = self.far.convert("RGBA")
+        if self.mid is not None:
+            flat.alpha_composite(self.mid.img, (self.mid.x, self.mid.y))
+        for pc, _a, _p, _c in self.glows:
+            flat.alpha_composite(pc.img, (pc.x, pc.y))
+        b = bloom_layer(flat, radius=max(4, min(self.W, self.H) / 1080 * 26))
+        self.bloom = _Piece(b) if b is not None and b.getbbox() else None
 
     def saturate(self, sat: float) -> None:
         """Bake a grade's saturation into the set's layers (cheaper than per frame)."""
@@ -112,6 +124,9 @@ class Backdrop:
             if lvl not in cache:
                 cache[lvl] = alpha.point(lambda a, l_=lvl: a * l_ // 12)
             frame.paste(pc.img, (pc.x - m + sx, pc.y - m + sy), cache[lvl])
+        if self.bloom is not None:
+            p = self.bloom
+            frame.paste(p.img, (p.x - m + sx, p.y - m + sy), p.img)
         return frame
 
     def draw_near(self, frame: Image.Image, cam=None) -> None:
@@ -220,6 +235,9 @@ def light_rig(rig, light: dict | None = None, sat: float = 1.0) -> None:
         if id(L) not in seen:
             seen.add(id(L))
             prep(L, False)
+    if rig.chain is not None and id(rig.chain) not in seen:
+        seen.add(id(rig.chain))
+        prep(rig.chain, False)
     if rig.foreground is not None and id(rig.foreground) not in seen:
         prep(rig.foreground, False)
     if rig.arms and (light is not None or do_sat):

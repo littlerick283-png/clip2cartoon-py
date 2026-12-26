@@ -324,9 +324,10 @@ class Character:
     # ------------------------------------------------------------- body layer
     def body(self):
         """Everything except the face parts, flattened (used for previews)."""
+        self.chain_layer = None
         back, torso, head = self.body_parts()
         out = self.P.new()
-        for layer in (back, torso, head):
+        for layer in (back, torso, self.chain_layer, head):
             if layer is not None:
                 out.alpha_composite(layer)
         return out
@@ -490,6 +491,10 @@ class Character:
         P, g = self.P, self.g
         return (P.x(960) / SS, P.y(g["neck"] + 18) / SS)
 
+    def chain_pivot(self):
+        """Where the chain hangs from (back of the neck), in canvas pixels."""
+        return (self.P.x(960) / SS, self.P.y(700) / SS)
+
     def body_parts(self):
         """(hair_behind or None, torso, head): separate layers so the head can move on its own."""
         P, s, g = self.P, self.s, self.g
@@ -572,6 +577,16 @@ class Character:
                 db.ellipse(P.box(cx_ + side_ * 150 - 38, cy_ + side_ * 110 - 38, cx_ + side_ * 150 + 38, cy_ + side_ * 110 + 38),
                            fill=gold, outline=OUTLINE, width=max(1, sw // 2))
         self._extras(torso, "torso")
+        chain = getattr(self, "chain_layer", None)
+        if chain is not None and chain.getbbox():
+            # faint shadow the chain casts on the shirt (stays put; the chain only swings a little)
+            sh = Image.new("RGBA", chain.size, (20, 16, 24, 0))
+            sh.putalpha(chain.getchannel("A").point(lambda v: v * 90 // 255).filter(ImageFilter.GaussianBlur(self.L(5))))
+            sh = ImageChops.offset(sh, 0, self.L(7))
+            sh.putalpha(ImageChops.multiply(sh.getchannel("A"), torso.getchannel("A")))
+            torso.alpha_composite(sh)
+            if shaded:
+                self.chain_layer = cel_shade(chain, band)
         if shaded:
             torso = self._contact_shadow(torso)
             torso = cel_shade(torso, band)
@@ -945,6 +960,9 @@ class Character:
                 d.line(P.pts(bx + 4, ly, bx + 42, ly), fill=(150, 150, 158), width=P.l(3))
             d.rectangle(P.box(bx - 50, by + 50, bx + 50, by + 72), fill=hc)
         if s["chain"]:
+            # own layer (chain.png), so the renderer can let it swing; drawn over the torso
+            self.chain_layer = P.new()
+            d = ImageDraw.Draw(self.chain_layer)
             cc = rgb(s["chain_color"])
             py = 850
             d.line(P.pts(918, 700, 935, 790, 960, py - 34, 985, 790, 1002, 700), fill=shade(cc, 0.7), width=P.l(9), joint="curve")
@@ -2092,6 +2110,7 @@ class Character:
     # ------------------------------------------------------------- build
     def build(self, out: Path):
         out = Path(out)
+        self.chain_layer = None
         back, torso, head = self.body_parts()
         self.save(torso, out / "body.png")
         self.save(head, out / "head.png")
@@ -2108,7 +2127,15 @@ class Character:
             for step, frac in self.ARM_STEPS.items():
                 self.save(self.arm_pose(pose, frac), out / "arms" / f"{pose}_{step}.png")
         px, py = self.head_pivot()
-        (out / "rig.json").write_text(json.dumps({"head_pivot": [round(px, 1), round(py, 1)], "prop": self.s["prop"]}), encoding="utf-8")
+        meta = {"head_pivot": [round(px, 1), round(py, 1)], "prop": self.s["prop"]}
+        chain = getattr(self, "chain_layer", None)
+        if chain is not None and chain.getbbox():
+            self.save(chain, out / "chain.png")
+            cpx, cpy = self.chain_pivot()
+            meta["chain_pivot"] = [round(cpx, 1), round(cpy, 1)]
+        else:
+            (out / "chain.png").unlink(missing_ok=True)
+        (out / "rig.json").write_text(json.dumps(meta), encoding="utf-8")
         self.save(self.eyes(False), out / "eyes_open.png")
         self.save(self.eyes(True), out / "eyes_blink.png")
         if self.eye_style != "robot":  # glancing left/right (scenes: listeners look at the speaker)

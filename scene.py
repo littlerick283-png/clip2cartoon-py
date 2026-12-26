@@ -52,7 +52,8 @@ def main():
             time_words(tr, mouths, a.fps)
             if tr.words:
                 W, H = (int(v) for v in json.loads(Path(a.scene).read_text(encoding="utf-8")).get("canvas", "1920x1080").lower().split("x"))
-                cap = CaptionRenderer(tr.words, (W, H), a.fps, CaptionStyle(position=a.caption_pos))
+                fin = bool(json.loads(Path(a.scene).read_text(encoding="utf-8")).get("finish", False))
+                cap = CaptionRenderer(tr.words, (W, H), a.fps, CaptionStyle(position=a.caption_pos, polish=fin))
                 print(f"   captions: {len(cap.pages)} lines")
         print("3. Characters...")
         layout = json.loads(Path(a.scene).read_text(encoding="utf-8")).get("layout")

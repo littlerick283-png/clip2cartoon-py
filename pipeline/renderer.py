@@ -5,6 +5,7 @@ Rig folder:
     mouths/A..H,X.png
     [expressions/<mood>/{body,eyes_open,eyes_blink,brows}.png]   any subset, per mood
     [foreground.png]   drawn over the character (podium, desk, crowd); doesn't bounce
+    [chain.png]        neck chain, drawn over the body; pinned at rig.json "chain_pivot"
 All PNGs share one canvas size. Each layer is cropped to its visible pixels on
 load, so per-frame work is one big paste (body) plus a few small ones.
 """
@@ -45,7 +46,9 @@ class Rig:
         self.root = root
         meta = root / "rig.json"
         import json as _json
-        self.head_pivot = tuple(_json.loads(meta.read_text(encoding="utf-8"))["head_pivot"]) if meta.exists() else None
+        meta_d = _json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+        self.head_pivot = tuple(meta_d["head_pivot"]) if "head_pivot" in meta_d else None
+        self.chain_pivot = tuple(meta_d["chain_pivot"]) if "chain_pivot" in meta_d else None
         body = Image.open(root / "body.png").convert("RGBA")
         self.size = body.size
 
@@ -81,6 +84,7 @@ class Rig:
                             parts[name] = layer
                     self.parts[d.name.lower()] = parts
 
+        self.chain = load(root / "chain.png")   # neck chain on its own layer (swings with life on)
         fg = load(root / "foreground.png")  # drawn in front of the character (podium, desk, crowd)
         self.foreground = fg
         self.arms = {q.stem: Layer(Image.open(q).convert("RGBA")) for q in sorted((root / "arms").glob("*.png"))} \
@@ -127,6 +131,8 @@ def render_video(
     beats: list | None = None,
     sets: str = "layered",
     grade: str | None = "auto",
+    life: bool = False,
+    finish: bool = False,
 ):
     rig = Rig(rig_dir)
     backdrop = None
@@ -147,6 +153,8 @@ def render_video(
         light_rig(rig, backdrop.light if backdrop is not None else None, sat)
         if backdrop is not None:
             backdrop.saturate(sat)
+    if finish and backdrop is not None:
+        backdrop.add_bloom()
     sdir = backdrop.shadow_dir if backdrop is not None else 1   # drop shadows fall away from the light
     from pipeline.expression import laugh_mouths, laugh_motion
     mouth_timeline = laugh_mouths(mouth_timeline, mood_timeline, volumes)
@@ -187,13 +195,20 @@ def render_video(
                 scaled[key] = (layer.img.resize((max(1, x1 - x0), max(1, y1 - y0)), Image.BILINEAR), x0, y0)
         return scaled[key]
 
+    import tempfile
+    workdir = tempfile.mkdtemp(prefix="c2c_")
+    extra_in, vmap = [], ["-map", "0:v"]
+    if finish:   # vignette + grain inside the encoder (its own process)
+        from pipeline.finish import encoder_finish
+        extra_in, vmap = encoder_finish((width, height), workdir, 2)
     ffmpeg_cmd = [
         ffmpeg_exe(), "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24",
         "-s", f"{width}x{height}", "-r", str(fps),
         "-i", "-",
         "-i", original_audio,
-        "-map", "0:v", "-map", "1:a",
+        *extra_in,
+        *vmap, "-map", "1:a",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", str(crf),
         "-pix_fmt", "yuv420p", "-movflags", "+faststart",
         "-c:a", "aac", "-b:a", "192k",
@@ -212,6 +227,16 @@ def render_video(
             from pipeline.expression import beat_nods
             hmotion = beat_nods(hmotion, beats, fps)
         back_ang = lagged([h[0] for h in hmotion])   # hanging hair swings a beat behind the head
+    dys = None
+    chain_ang = None
+    if life:   # mood-aware breathing; a neck chain that swings a beat behind
+        from pipeline.life import breath_timeline, chain_swing
+        breath = breath_timeline(n, fps, mood_timeline)
+        dys = [calculate_y_offset(volumes[i], i, fps, breath=breath[i]) for i in range(n)]
+        if rig.chain is not None and rig.chain_pivot is not None:
+            from pipeline.headmotion import TransformCache as _TC
+            chain_cache = _TC(300)
+            chain_ang = chain_swing([h[0] for h in hmotion] if movable else [0.0] * n, dys, fps, height / 1080)
     gestures = None
     if rig.arms:
         from pipeline.headmotion import generate_gestures
@@ -227,7 +252,8 @@ def render_video(
         fpt = (rig.head_pivot[0], rig.head_pivot[1] - height * 0.17)
     else:
         fpt = (width / 2, height * 0.42)
-    cam = plan_camera(volumes, fps, (width, height), focus=lambda f: fpt, style=camera, shake=shake)
+    cam = plan_camera(volumes, fps, (width, height), focus=lambda f: fpt, style=camera, shake=shake,
+                      life=life, moods=mood_timeline)
     try:
         for i in range(n):
             if backdrop is not None:
@@ -243,7 +269,7 @@ def render_video(
             mood = mood_timeline[i] if mood_timeline else "neutral"
             parts = rig.parts.get(mood, rig.parts["neutral"])
             level = round(volumes[i] * SQUASH_STEPS) if squash else 0
-            dy = calculate_y_offset(volumes[i], i, fps)
+            dy = dys[i] if dys is not None else calculate_y_offset(volumes[i], i, fps)
 
             if movable:
                 ang, hdy, hs = hmotion[i]
@@ -278,6 +304,17 @@ def render_video(
                     strip = img.crop((0, img.height - 1, img.width, img.height)).resize((img.width, -dy))
                     frame.paste(strip, (x, height + dy), strip)
 
+            if rig.chain is not None:   # neck chain over the body (swinging when life is on)
+                if chain_ang is not None:
+                    sxc, syc = calculate_squash(level / SQUASH_STEPS) if level else (1.0, 1.0)
+                    cpx, cpy = rig.chain_pivot
+                    cimg, cx_, cy_ = chain_cache.get("chain", rig.chain.img, rig.chain.x, rig.chain.y, (cpx, cpy),
+                                                     chain_ang[i], sxc, syc,
+                                                     (cx + (cpx - cx) * sxc, height + (cpy - height) * syc + dy))
+                    frame.paste(cimg, (cx_, cy_), cimg)
+                else:
+                    cimg, cx_, cy_ = place(rig.chain, level)
+                    frame.paste(cimg, (cx_, cy_ + dy), cimg)
             from pipeline.headmotion import is_front
             front_arm = None
             gname = (gestures[i] or "rest") if gestures is not None else None
@@ -320,6 +357,8 @@ def render_video(
     finally:
         process.stdin.close()
         code = process.wait()
+        import shutil
+        shutil.rmtree(workdir, ignore_errors=True)
     print(" " * 40, end="\r")
     if code != 0:
         raise RuntimeError(f"FFmpeg exited with code {code}")

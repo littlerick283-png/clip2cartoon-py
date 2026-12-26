@@ -20,6 +20,7 @@ def frame(rig: Rig, bg: Image.Image, mood: str, blink: bool, mouth: str) -> Imag
     f = bg.copy()
     parts = rig.parts.get(mood, rig.parts["neutral"])
     layers = ([parts["head_back"]] if parts.get("head_back") else []) + [parts["body"]] + \
+             ([rig.chain] if rig.chain is not None else []) + \
              ([parts["head"]] if parts.get("head") else []) + [parts["eyes_blink" if blink else "eyes_open"]]
     if parts["brows"] is not None:
         layers.append(parts["brows"])

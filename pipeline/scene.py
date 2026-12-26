@@ -34,6 +34,9 @@ Per character "lit": true keeps them at full brightness when they aren't speakin
 "sets": "flat" keeps the legacy single background image.
 "grade": "auto" | "warm" | "cool" | "muted" | "night" | "neon" colour-grades the frame (auto follows
 the speakers' moods, else the set's suggestion). "auto" is the default; "none" turns it off.
+"life": true adds mood-aware breathing, swinging neck chains and a camera that opens wide and makes
+one slow push per beat. "finish": true adds vignette, film grain, bloom on set lights and caption
+polish (shadow, word pop). Both are off unless asked for.
 
 speakers.txt: one line per turn, "<start> <name>", each turn lasting until the next line.
 Times can be seconds (12.5) or m:ss (0:12.5). Lines starting with # are ignored.
@@ -402,6 +405,16 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
             backdrop.saturate(sat)
         bg = saturate(bg, sat)
     sdir = backdrop.shadow_dir if backdrop is not None else 1
+    life, finish = bool(sc.get("life", False)), bool(sc.get("finish", False))
+    if finish and backdrop is not None:
+        backdrop.add_bloom()
+    if life:   # mood-aware breathing per character; neck chains that swing a beat behind
+        from pipeline.life import breath_timeline, chain_swing
+        for i, c in enumerate(chars):
+            c["breath"] = breath_timeline(n, fps, c["moods"], phase=i * 1.9)
+            if c["rig"].chain is not None and c["rig"].chain_pivot is not None:
+                dys_ = [calculate_y_offset(c["vol"][f], f, fps, breath=c["breath"][f]) for f in range(n)]
+                c["chain_ang"] = chain_swing([h[0] for h in c["hmotion"]] if c["hmotion"] else [0.0] * n, dys_, fps)
 
     fg_scene = None  # optional full-frame prop layer (a shared table), from a character's foreground.png
     if sc.get("foreground"):
@@ -428,14 +441,24 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
     def focus(f):
         return faces.get(who[f], (W / 2, H * 0.42))
 
+    spk_moods = None
+    if life:
+        by_name = {c["name"]: c["moods"] for c in chars}
+        spk_moods = [by_name[who[f]][f] if who[f] in by_name else "neutral" for f in range(n)]
     cam = plan_camera(volumes, fps, (W, H), focus=focus, style=camcfg.get("style", "auto"),
-                      shake=bool(camcfg.get("shake", False)), shots=shots)
+                      shake=bool(camcfg.get("shake", False)), shots=shots, life=life, moods=spk_moods)
     if shots:
         print(f"   camera: {sum(1 for s_ in shots if s_[1] > 1)} close-ups, "
               f"{sum(1 for s_ in shots if s_[1] == 1)} wide shots" + (", shake on" if camcfg.get("shake") else ""))
 
+    import tempfile
+    workdir = tempfile.mkdtemp(prefix="c2c_")
+    extra_in, vmap = [], ["-map", "0:v"]
+    if finish:   # vignette + grain inside the encoder
+        from pipeline.finish import encoder_finish
+        extra_in, vmap = encoder_finish((W, H), workdir, 2)
     cmd = [ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-           "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", audio_path, "-map", "0:v", "-map", "1:a",
+           "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-i", audio_path, *extra_in, *vmap, "-map", "1:a",
            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
            "-movflags", "+faststart", "-c:a", "aac", "-b:a", "192k", "-shortest", output_mp4]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -458,7 +481,8 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
                 ox, oy, visible = c["track"][f]
                 if not visible:
                     continue
-                dy = round(calculate_y_offset(c["vol"][f], f + hash(c["name"]) % 50, fps) * c["placed"].k) + slide + oy
+                br = c["breath"][f] if "breath" in c else None
+                dy = round(calculate_y_offset(c["vol"][f], f + hash(c["name"]) % 50, fps, breath=br) * c["placed"].k) + slide + oy
                 pl = c["placed"]
                 if c["movable"]:
                     ang, hdy, hs = c["hmotion"][f]
@@ -495,6 +519,16 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
                     if k_ == 0 and y + img.height >= H and dy < 0:
                         strip = img.crop((0, img.height - 1, img.width, img.height)).resize((img.width, -dy))
                         frame.paste(strip, (x + ox, H + dy), strip)
+                if c["rig"].chain is not None:   # neck chain over the body
+                    img, x, y = pl.layer(c["rig"].chain, dim)
+                    if "chain_ang" in c and c["tcache"] is not None:
+                        cpx, cpy = c["rig"].chain_pivot
+                        spx, spy = pl.cx + (cpx - pl.rw / 2) * pl.k, H + (cpy - pl.rh) * pl.k
+                        img, x, y = c["tcache"].get(("chain", dim), img, x, y, (spx, spy), c["chain_ang"][f], 1.0, 1.0,
+                                                    (spx + ox, spy + dy))
+                        frame.paste(img, (x, y), img)
+                    else:
+                        frame.paste(img, (x + ox, y + dy), img)
                 from pipeline.headmotion import is_front
                 front_arm = None
                 gname = (c["gest"][f] or "rest") if c["gest"] is not None else None
@@ -543,6 +577,8 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
         code = proc.wait()
         if monitor is not None:
             monitor.close()
+        import shutil
+        shutil.rmtree(workdir, ignore_errors=True)
     print(" " * 40, end="\r")
     if code != 0:
         raise RuntimeError(f"FFmpeg exited with code {code}")
