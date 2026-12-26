@@ -1,0 +1,23 @@
+{
+ "name": "hearing_banker",
+ "face": "jowly",
+ "skin": "#e6bea2",
+ "hair": "balding",
+ "hair_color": "#a8a4a0",
+ "brow_color": "#8a8680",
+ "wrinkles": true,
+ "outfit": "suit",
+ "outfit_color": "#1e2026",
+ "shirt_color": "#f2f2f2",
+ "tie": true,
+ "tie_color": "#6c7078",
+ "tie_stripes": false,
+ "build": 1.1,
+ "rest_mouth": "flat",
+ "podium": true,
+ "podium_style": "table",
+ "podium_color": "#3a2c22",
+ "background": "studio",
+ "bg_color": "#121418",
+ "bg_color2": "#2e3442"
+}
