@@ -1,0 +1,30 @@
+{
+ "name": "suit_otter",
+ "head": "round",
+ "face": "wide",
+ "skin": "#6e5848",
+ "ears": "small",
+ "nose": "button",
+ "snout": true,
+ "snout_color": "#b9a594",
+ "eyes": "dot",
+ "brow_color": "#4a3a30",
+ "blush": false,
+ "outfit": "suit",
+ "outfit_color": "#6c4c34",
+ "outfit_pattern": "pinstripe",
+ "pattern_colors": ["#7c5c44"],
+ "shirt_color": "#ddd4c6",
+ "tie": true,
+ "tie_color": "#5a2c26",
+ "tie_stripes": false,
+ "rest_mouth": "flat",
+ "extras": [
+  {"shape": "line", "anchor": "cheek_left", "offset": [10, 10], "points": [[0,0],[-80,-14]], "color": "#e8e2da", "width": 3, "outline": false},
+  {"shape": "line", "anchor": "cheek_left", "offset": [10, 22], "points": [[0,0],[-84,8]], "color": "#e8e2da", "width": 3, "outline": false},
+  {"shape": "line", "anchor": "cheek_right", "offset": [-10, 10], "points": [[0,0],[80,-14]], "color": "#e8e2da", "width": 3, "outline": false},
+  {"shape": "line", "anchor": "cheek_right", "offset": [-10, 22], "points": [[0,0],[84,8]], "color": "#e8e2da", "width": 3, "outline": false},
+  {"shape": "polygon", "anchor": "chest_left", "offset": [-20, 0], "points": [[-30,0],[30,0],[18,-26],[0,-10],[-18,-26]], "color": "#c9a24a"}
+ ],
+ "background": "characters/backgrounds/courthouse_front.png"
+}

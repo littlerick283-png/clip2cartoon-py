@@ -369,11 +369,17 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
               + (f", enters at {chars[-1]['enter']:.1f}s" if chars[-1]["enter"] else ""))
 
     bg_spec = sc.get("background")
+
+    def _bg_rig(name):   # the background drawn for this canvas (a tall scene gets the tall layout)
+        try:
+            return resolve_character(name, f"{W}x{H}")
+        except TypeError:
+            return resolve_character(name)
     bg = None
     if bg_spec:
         p = Path(bg_spec)
         if not p.exists():
-            p = Path(resolve_character(bg_spec)) / "background.png"
+            p = Path(_bg_rig(bg_spec)) / "background.png"
         bg = Image.open(p).convert("RGB")
         scale = max(W / bg.width, H / bg.height)
         bg = bg.resize((round(bg.width * scale), round(bg.height * scale)), Image.LANCZOS)
@@ -386,7 +392,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
     backdrop = None
     if sc.get("sets", "layered") == "layered" and bg_spec and not Path(bg_spec).exists():
         from pipeline.backdrop import Backdrop
-        backdrop = Backdrop.for_rig(resolve_character(bg_spec), (W, H))
+        backdrop = Backdrop.for_rig(_bg_rig(bg_spec), (W, H))
         if backdrop is None:
             print("   layered sets: this background has no layered version yet; using the flat one")
         else:
