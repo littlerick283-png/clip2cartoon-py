@@ -111,7 +111,7 @@ def build_avatar_video(audio_path: str, rig_dir: str, output_mp4: str, fps: int 
                        camera: str = "auto", shake: bool = False,
                        gesture_at: list | None = None, gestures_auto: bool = True, gesture_rate: str = "calm",
                        idle_pose: str | None = None, beat_sync: bool = False, clean: str = "clean",
-                       sets: str = "layered", grade: str = "none") -> dict:
+                       sets: str = "layered", grade: str = "auto") -> dict:
     t0 = time.time()
     rig = Rig(rig_dir)
     with tempfile.TemporaryDirectory() as tmp:
@@ -209,8 +209,9 @@ def main() -> None:
                     help="layered (default): depth-layered set drawn for this canvas, with parallax and set lighting "
                          "(bedroom, studio, desert_base, night_street, classroom; others stay flat). "
                          "flat: the legacy single background image")
-    ap.add_argument("--grade", choices=["none", "auto", "warm", "cool", "muted", "night", "neon"], default="none",
-                    help="Colour grade over the whole frame; auto follows the story's mood, else the set's look")
+    ap.add_argument("--grade", choices=["auto", "none", "warm", "cool", "muted", "night", "neon"], default="auto",
+                    help="Colour grade over the whole frame. auto (default) follows the story's mood, else the "
+                         "set's look; none turns grading off")
     a = ap.parse_args()
 
     audio = Path(a.audio)

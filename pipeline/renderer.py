@@ -126,7 +126,7 @@ def render_video(
     idle_pose: str | None = None,
     beats: list | None = None,
     sets: str = "layered",
-    grade: str | None = None,
+    grade: str | None = "auto",
 ):
     rig = Rig(rig_dir)
     backdrop = None

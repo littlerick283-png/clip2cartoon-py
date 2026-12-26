@@ -52,10 +52,10 @@ pip install -r requirements-extra.txt   # opencv, mediapipe, scenedetect, libros
 python tools/analyze_clip.py clip.mp4 -o drafts/clip
 ```
 
-### Layered sets (default) and colour grades (opt-in)
+### Layered sets and colour grades (both on by default)
 ```bash
-python main.py clip.mp4 -c long_hair_streamer --canvas 1080x1920 --grade auto
-python main.py clip.mp4 -c long_hair_streamer --sets flat     # legacy flat background
+python main.py clip.mp4 -c long_hair_streamer --canvas 1080x1920
+python main.py clip.mp4 -c long_hair_streamer --sets flat --grade none   # legacy look
 ```
 Layered sets are the default (`--sets flat` brings back the legacy look). They redraw the character's background for the canvas it's rendered at (vertical
 or wide) in depth layers: a soft back wall or sky, sharp props, and an out-of-focus object in
@@ -64,9 +64,9 @@ a few lights twinkle, and the set's light falls on the character: a soft shadow 
 from the light and a coloured rim on the lit side. Layered so far: bedroom, studio, desert_base,
 night_street, classroom; any other background stays flat.
 
-`--grade` lays one colour look over the frame: `warm`, `cool`, `muted`, `night`, `neon`, or `auto`
-(mostly sad leans muted, mostly happy leans warm, otherwise the set's own look). Captions stay ungraded.
-In a scene file the same options are `"sets": "flat"` and `"grade": "auto"`. Both add only a few
+`--grade` lays one colour look over the frame: `auto` (the default: mostly sad leans muted, mostly happy
+leans warm, otherwise the set's own look), `warm`, `cool`, `muted`, `night`, `neon`, or `none` to turn it
+off. Captions stay ungraded. In a scene file the same options are `"sets": "flat"` and `"grade": "none"`. Both add only a few
 percent to render time. Preview a set on its own with `python tools/sets.py bedroom 1080x1920 -o set.png`.
 
 ## Project layout

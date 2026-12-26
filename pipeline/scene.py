@@ -33,7 +33,7 @@ Per character "lit": true keeps them at full brightness when they aren't speakin
 (parallax, depth blur, the set's light on everyone); sets without a layered version stay flat.
 "sets": "flat" keeps the legacy single background image.
 "grade": "auto" | "warm" | "cool" | "muted" | "night" | "neon" colour-grades the frame (auto follows
-the speakers' moods, else the set's suggestion). Off unless asked for.
+the speakers' moods, else the set's suggestion). "auto" is the default; "none" turns it off.
 
 speakers.txt: one line per turn, "<start> <name>", each turn lasting until the next line.
 Times can be seconds (12.5) or m:ss (0:12.5). Lines starting with # are ignored.
@@ -390,7 +390,7 @@ def render_scene(scene_path: str, audio_path: str, output_mp4: str, fps: int = 3
             print(f"   layered set: {backdrop.kind} (parallax, depth blur, set lighting)")
     from pipeline.grade import pick as pick_grade, saturate
     all_moods = [m for c in chars for m, sp in zip(c["moods"], c["mine"]) if sp]
-    grader = pick_grade(sc.get("grade"), all_moods, backdrop.light.get("grade") if backdrop else None)
+    grader = pick_grade(sc.get("grade", "auto"), all_moods, backdrop.light.get("grade") if backdrop else None)
     sat = grader.sat if grader is not None else 1.0
     if grader is not None:
         print(f"   colour grade: {grader.name}")
