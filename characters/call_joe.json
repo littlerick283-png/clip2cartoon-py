@@ -1,0 +1,47 @@
+{
+ "face": "long",
+ "skin": "#e6b898",
+ "hair": "short",
+ "hair_color": "#6a4a30",
+ "brow_color": "#5a3c26",
+ "eye_shape": "wide",
+ "facial_hair": "mustache",
+ "beard_color": "#5a3c26",
+ "outfit": "tshirt",
+ "outfit_color": "#2a2a2e",
+ "rest_mouth": "flat",
+ "extras": [
+  {
+   "shape": "ellipse",
+   "anchor": "ear_left",
+   "offset": [
+    -8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#141416",
+   "layer": "top"
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "ear_right",
+   "offset": [
+    8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#141416",
+   "layer": "top"
+  }
+ ],
+ "background": "studio",
+ "bg_color": "#0c1a12",
+ "bg_color2": "#2c7a4a",
+ "name": "call_joe"
+}

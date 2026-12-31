@@ -1,0 +1,47 @@
+{
+ "face": "round",
+ "skin": "#e8bfa0",
+ "hair": "short",
+ "hair_color": "#6a4a2e",
+ "hat": "bandana",
+ "hat_color": "#f2f2f0",
+ "facial_hair": "full",
+ "beard_color": "#6a4a2e",
+ "beard_size": 0.9,
+ "brow_color": "#5a3e26",
+ "outfit": "tshirt",
+ "outfit_color": "#efe9a4",
+ "rest_mouth": "smile",
+ "extras": [
+  {
+   "shape": "ellipse",
+   "anchor": "ear_left",
+   "offset": [
+    -8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#1c1c20",
+   "layer": "top"
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "ear_right",
+   "offset": [
+    8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#1c1c20",
+   "layer": "top"
+  }
+ ],
+ "background": "bedroom",
+ "name": "call_host"
+}

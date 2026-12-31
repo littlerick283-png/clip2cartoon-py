@@ -1,0 +1,47 @@
+{
+ "face": "square",
+ "skin": "#ecc6a8",
+ "hair": "swept",
+ "hair_color": "#241a16",
+ "brow_color": "#241a16",
+ "brow_size": 1.3,
+ "facial_hair": "mustache",
+ "beard_color": "#241a16",
+ "outfit": "tshirt",
+ "outfit_color": "#1c2233",
+ "rest_mouth": "smirk",
+ "extras": [
+  {
+   "shape": "ellipse",
+   "anchor": "ear_left",
+   "offset": [
+    -8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#dcdde2",
+   "layer": "top"
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "ear_right",
+   "offset": [
+    8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#dcdde2",
+   "layer": "top"
+  }
+ ],
+ "background": "studio",
+ "bg_color": "#101826",
+ "bg_color2": "#3a3020",
+ "name": "mustache_ranker"
+}
