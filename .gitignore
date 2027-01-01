@@ -12,3 +12,5 @@ my_variants/
 *.mp3
 *.zip
 *.skill
+dist/
+studio_work/

@@ -1,0 +1,38 @@
+CARTOON STUDIO
+
+Turns a voice clip into a lip-synced cartoon. Everything runs on your PC; nothing is uploaded.
+
+START
+1. Unzip this whole folder somewhere, for example Documents. (Don't run it from inside the zip.)
+2. Double-click "Cartoon Studio.bat".
+   If Windows says "Windows protected your PC", click "More info", then "Run anyway".
+3. Your browser opens the studio. Keep the black window open while you work.
+
+MAKING A VIDEO
+1  Your clip: drop in a video or audio file.
+2  Who's in it: "One person", or "A conversation" for 2 to 5 people.
+   Pick a character card for each person, a mood, and a room (or their own room).
+   For conversations: "Everyone in one room", or "Cut to whoever's talking" (best for vertical).
+3  What's said: click "Write down what's said" to get the transcript. Fix any wrong words
+   (the captions use them). In a conversation, tap the numbered circle on each line for
+   whoever says it. The studio makes a first guess from the voices.
+4  Shape and feel: Landscape (YouTube), Vertical (TikTok, Reels, Shorts) or Square,
+   and how much the camera moves. "Quick preview" makes a smaller video about twice as fast.
+Then click "Make video". It plays in the page when it's done.
+
+WHERE THINGS GO
+studio_work\videos   your finished videos
+studio_work\clips    the clips you added
+
+GOOD TO KNOW
+- The first transcript downloads a listening model (about 480 MB, once). That needs internet.
+- The first video with each character takes a minute longer while the character is drawn.
+- Rendering is slow-ish: about 20 seconds of work per second of video on a typical PC,
+  half that with "Quick preview". A 30-second clip takes roughly 10 minutes.
+- To quit, close the black window.
+- This package is for 64-bit Windows 10 and 11.
+
+ADDING CHARACTERS
+Character designs live in the characters folder as .json files. Claude can make new ones for
+you; drop them in that folder and they show up in the studio (run
+runtime\python\python.exe tools\make_thumbs.py to give them a picture card).

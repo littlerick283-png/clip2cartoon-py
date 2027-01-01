@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartoon Studio</title>
+<style>
+:root{
+  --desk:#d7e4ee; --ink:#1b2138; --paper:#ffffff; --sun:#ffcf3f; --tomato:#f05a4a; --mute:#5b6480;
+  --p0:#ffcf3f; --p1:#5ec2f0; --p2:#8fd16a; --p3:#f49ac1; --p4:#b59cf0;
+  --line:3px solid var(--ink); --lift:4px 4px 0 var(--ink);
+  --display:"Arial Black","Segoe UI Black","Helvetica Neue",Arial,sans-serif;
+  --body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{margin:0;font:16px/1.5 var(--body);color:var(--ink);
+  background-image:radial-gradient(circle at 1px 1px,rgba(27,33,56,.09) 1px,transparent 0);background-size:22px 22px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:900;margin:0;line-height:1.1}
+.top{display:flex;align-items:center;gap:14px;padding:18px 28px}
+.mark{width:46px;height:46px;border:var(--line);border-radius:50% 50% 46% 54%;background:var(--sun);box-shadow:var(--lift);position:relative}
+.mark::before,.mark::after{content:"";position:absolute;top:14px;width:8px;height:11px;background:var(--ink);border-radius:50%}
+.mark::before{left:11px}.mark::after{right:11px}
+.top h1{font-size:28px;letter-spacing:-.5px}
+.top p{margin:0;color:var(--mute);font-size:15px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:26px;padding:6px 28px 60px;max-width:1380px;margin:0 auto}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}.side{position:static!important}}
+.panel{background:var(--paper);border:var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:22px 24px;margin-bottom:26px}
+.panel>header{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.step{font-family:var(--display);font-size:15px;width:32px;height:32px;display:grid;place-items:center;border:var(--line);border-radius:50%;background:var(--sun);flex:none;transform:translateY(-3px)}
+.panel h2{font-size:22px}
+.hint{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.drop{border:3px dashed var(--ink);border-radius:14px;padding:34px 20px;text-align:center;cursor:pointer;background:repeating-linear-gradient(-45deg,#fff,#fff 12px,#f3f7fb 12px,#f3f7fb 24px)}
+.drop.over{background:var(--sun)}
+.drop strong{font-family:var(--display);font-size:20px;display:block}
+.clip{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.clip video,.clip img,.clip audio{max-height:200px;max-width:100%;border:var(--line);border-radius:12px;background:#000}
+.clip .meta{flex:1;min-width:200px}
+.clip .meta b{font-size:17px;word-break:break-all}
+.btn{border:var(--line);border-radius:12px;background:var(--paper);box-shadow:var(--lift);padding:9px 16px;font-weight:700;cursor:pointer;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:var(--lift)}
+.btn.small{padding:5px 11px;font-size:14px;border-radius:10px;box-shadow:3px 3px 0 var(--ink)}
+.btn.go{background:var(--tomato);color:#fff;font-family:var(--display);font-size:22px;width:100%;padding:16px;border-radius:16px;box-shadow:6px 6px 0 var(--ink)}
+.seg{display:inline-flex;border:var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--lift);background:var(--paper)}
+.seg button{border:0;background:none;padding:8px 15px;font-weight:700;cursor:pointer}
+.seg button+button{border-left:var(--line)}
+.seg button[aria-pressed=true]{background:var(--sun)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.label{font-weight:700;min-width:118px}
+.cast{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0 6px}
+.slot{width:150px;border:var(--line);border-radius:14px;padding:8px;background:var(--pc);cursor:pointer;box-shadow:3px 3px 0 var(--ink);position:relative}
+.slot[aria-current=true]{box-shadow:6px 6px 0 var(--ink);transform:translate(-2px,-2px)}
+.slot .pic{aspect-ratio:1;border:2px solid var(--ink);border-radius:10px;background:#fff center/cover;display:grid;place-items:center;font-size:13px;color:var(--mute);text-align:center;padding:6px}
+.slot .nm{font-weight:800;font-size:14px;margin:6px 2px 4px;line-height:1.2;min-height:2.4em}
+.slot select{width:100%;border:2px solid var(--ink);border-radius:8px;padding:3px 4px;background:#fff;font-size:14px}
+.slot .x{position:absolute;top:-11px;right:-11px;width:26px;height:26px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.addslot{width:150px;border:3px dashed var(--ink);border-radius:14px;background:none;cursor:pointer;font-weight:800;min-height:200px}
+.search{border:var(--line);border-radius:12px;padding:8px 12px;width:min(320px,100%);background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;max-height:430px;overflow:auto;padding:6px 8px 10px 4px;margin-top:10px}
+.card{border:2px solid var(--ink);border-radius:12px;background:#fff;padding:5px;cursor:pointer;text-align:left}
+.card:hover{box-shadow:3px 3px 0 var(--ink)}
+.card[aria-pressed=true]{background:var(--sun);box-shadow:3px 3px 0 var(--ink)}
+.card img,.card .noimg{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;display:block;background:#e9eef4}
+.card span{display:block;font-size:13px;font-weight:700;line-height:1.2;margin:5px 2px 2px}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:4px 6px 12px 2px}
+.strip .card{flex:none;width:150px}
+.strip .card img,.strip .card .noimg{aspect-ratio:16/9}
+.strip .own{display:grid;place-items:center;aspect-ratio:16/9;border-radius:8px;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#eef2f7 8px,#eef2f7 16px);font-size:13px;font-weight:700;padding:6px;text-align:center}
+.lines{display:flex;flex-direction:column;gap:8px;max-height:520px;overflow:auto;padding:2px 6px 6px 2px}
+.ln{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:7px 10px;background:#fff;border-left:12px solid var(--lc,#fff)}
+.ln .t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);width:96px;display:flex;gap:2px;align-items:center}
+.ln .t input{width:44px;border:1px solid #c5cedb;border-radius:6px;padding:1px 3px;font-size:13px;text-align:right}
+.ln textarea{border:0;resize:none;width:100%;font-size:15.5px;padding:2px;background:transparent;field-sizing:content;min-height:1.6em}
+.who{display:flex;gap:4px}
+.who button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--pc);font-weight:900;font-size:12px;cursor:pointer;opacity:.35;padding:0}
+.who button[aria-pressed=true]{opacity:1;box-shadow:2px 2px 0 var(--ink)}
+.del{border:0;background:none;cursor:pointer;font-size:18px;color:var(--mute);padding:0 2px}
+.shapes{display:flex;gap:14px;flex-wrap:wrap}
+.shape{border:var(--line);border-radius:14px;background:#fff;padding:12px 14px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:118px;box-shadow:3px 3px 0 var(--ink)}
+.shape[aria-pressed=true]{background:var(--sun)}
+.shape i{display:block;border:3px solid var(--ink);border-radius:5px;background:#fff}
+.shape b{font-size:14px}.shape small{color:var(--mute);font-size:12.5px;margin-top:-6px}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--tomato)}
+.side{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;padding:0 8px 8px 0}
+.summary{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:15px}
+.summary li{display:flex;justify-content:space-between;gap:10px;border-bottom:2px dotted #c5cedb;padding-bottom:5px}
+.summary span{color:var(--mute)}
+.summary b{text-align:right}
+.bar{height:22px;border:var(--line);border-radius:12px;background:#fff;overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--sun),var(--sun) 10px,#ffdc6e 10px,#ffdc6e 20px);border-right:3px solid var(--ink);transition:width .4s}
+.stage{font-weight:700}
+.log{font-size:12.5px;color:var(--mute);max-height:90px;overflow:hidden;white-space:pre-wrap;margin-top:6px}
+.err{background:#ffe3df;border:2px solid var(--tomato);border-radius:12px;padding:10px 12px;margin-top:12px;white-space:pre-wrap;font-size:14px}
+.result video{width:100%;border:var(--line);border-radius:12px;background:#000;margin-top:14px}
+.recent{display:grid;gap:6px;margin-top:6px}
+.recent a{color:var(--ink);font-size:14px;word-break:break-all}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark" aria-hidden="true"></div>
+  <div><h1>Cartoon Studio</h1><p>Turn a voice clip into a lip-synced cartoon.</p></div>
+</div>
+
+<div class="wrap">
+<main>
+  <section class="panel" id="p-clip">
+    <header><span class="step">1</span><h2>Your clip</h2></header>
+    <label class="drop" id="drop" tabindex="0">
+      <strong>Drop a video or audio file here</strong>
+      <span>or click to choose one. MP4, MOV, MP3, WAV and M4A all work.</span>
+      <input type="file" id="file" accept="audio/*,video/*" hidden>
+    </label>
+    <div class="clip" id="clipbox" hidden>
+      <div id="clipmedia"></div>
+      <div class="meta">
+        <b id="clipname"></b>
+        <div class="hint" id="clipinfo"></div>
+        <button class="btn small" id="another">Use a different clip</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-cast">
+    <header><span class="step">2</span><h2>Who's in it</h2></header>
+    <div class="row">
+      <div class="seg" role="group" aria-label="How many people">
+        <button data-mode="one" aria-pressed="true">One person</button>
+        <button data-mode="group" aria-pressed="false">A conversation</button>
+      </div>
+      <div class="seg" role="group" aria-label="Layout" id="layoutseg" hidden>
+        <button data-layout="together" aria-pressed="true">Everyone in one room</button>
+        <button data-layout="closeups" aria-pressed="false">Cut to whoever's talking</button>
+      </div>
+    </div>
+    <p class="hint" id="casthint">Pick a character from the cards below.</p>
+    <div class="cast" id="cast"></div>
+    <input class="search" id="search" type="search" placeholder="Find a character" aria-label="Find a character">
+    <div class="grid" id="grid"></div>
+    <h3 style="font-size:17px;margin:18px 0 8px" id="roomtitle">Room</h3>
+    <div class="strip" id="rooms"></div>
+  </section>
+
+  <section class="panel" id="p-lines">
+    <header><span class="step">3</span><h2>What's said</h2></header>
+    <p class="hint" id="lineshint">Optional for one person: the captions come from these lines. Without them, captions are written automatically.</p>
+    <div class="row">
+      <button class="btn" id="transcribe" disabled>Write down what's said</button>
+      <button class="btn small" id="addline">Add a line</button>
+      <label class="toggle"><input type="checkbox" id="captions" checked> Show captions</label>
+      <select id="cappos" aria-label="Caption position" class="btn small" style="box-shadow:none">
+        <option value="bottom">Captions at the bottom</option><option value="middle">In the middle</option><option value="top">At the top</option>
+      </select>
+    </div>
+    <div class="lines" id="lines"></div>
+  </section>
+
+  <section class="panel" id="p-look">
+    <header><span class="step">4</span><h2>Shape and feel</h2></header>
+    <div class="shapes" id="shapes">
+      <button class="shape" data-shape="landscape" aria-pressed="true"><i style="width:64px;height:36px"></i><b>Landscape</b><small>YouTube</small></button>
+      <button class="shape" data-shape="vertical" aria-pressed="false"><i style="width:27px;height:48px"></i><b>Vertical</b><small>TikTok, Reels, Shorts</small></button>
+      <button class="shape" data-shape="square" aria-pressed="false"><i style="width:42px;height:42px"></i><b>Square</b><small>Feed posts</small></button>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <span class="label">Camera</span>
+      <div class="seg" role="group" aria-label="Camera" id="camseg">
+        <button data-cam="off" aria-pressed="false">Still</button>
+        <button data-cam="calm" aria-pressed="true">Calm</button>
+        <button data-cam="auto" aria-pressed="false">Moving</button>
+        <button data-cam="lively" aria-pressed="false">Lively</button>
+      </div>
+    </div>
+    <div class="row" id="moodrow">
+      <span class="label">Faces</span>
+      <div class="seg" role="group" aria-label="Faces" id="moodseg">
+        <button data-moods="auto" aria-pressed="true">React to the words</button>
+        <button data-moods="steady" aria-pressed="false">Keep the chosen mood</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label">Speed</span>
+      <label class="toggle"><input type="checkbox" id="fast"> Quick preview (smaller, about twice as fast)</label>
+    </div>
+  </section>
+</main>
+
+<aside class="side">
+  <section class="panel">
+    <h2 style="font-size:22px;margin-bottom:14px">Ready to make</h2>
+    <ul class="summary" id="summary"></ul>
+    <button class="btn go" id="make" disabled>Make video</button>
+    <p class="hint" id="whynot" style="margin-top:12px"></p>
+    <div id="progress" hidden>
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="stage" id="stage"></div>
+      <div class="hint" id="eta"></div>
+      <button class="btn small" id="cancel">Stop</button>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="err" id="error" hidden></div>
+    <div class="result" id="result" hidden>
+      <video id="outvid" controls playsinline></video>
+      <div class="row">
+        <button class="btn small" id="reveal">Show in folder</button>
+        <a class="btn small" id="download" download>Save a copy</a>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="recentbox" hidden>
+    <h3 style="font-size:17px">Recent videos</h3>
+    <div class="recent" id="recent"></div>
+  </section>
+</aside>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const COLORS = ["var(--p0)","var(--p1)","var(--p2)","var(--p3)","var(--p4)"];
+const MOOD_NAMES = {neutral:"Normal",happy:"Happy",angry:"Fired up",sad:"Sad",surprised:"Surprised",smug:"Smug",
+  scared:"Scared",confused:"Confused",disgusted:"Disgusted",sleepy:"Sleepy",laugh:"Laughing"};
+const S = {cat:null, clip:null, mode:"one", layout:"together", cast:[{character:null, mood:"neutral", room:null}],
+  active:0, room:null, lines:[], shape:"landscape", cam:"calm", moods:"auto", job:null, last:null};
+
+async function api(path, body){
+  const r = await fetch(path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({error:"The studio stopped responding. Is its black window still open?"}));
+  if (!r.ok || j.error) throw new Error(j.error || "Something went wrong.");
+  return j;
+}
+const charById = id => S.cat.characters.find(c => c.id === id);
+const roomName = id => (S.cat.rooms.find(r => r.id === id) || {}).name || id;
+
+// ---------- clip
+const drop = $("#drop"), file = $("#file");
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => e.dataTransfer.files[0] && upload(e.dataTransfer.files[0]));
+file.addEventListener("change", () => file.files[0] && upload(file.files[0]));
+$("#another").onclick = () => { S.clip = null; S.lines = []; renderClip(); renderLines(); file.value = ""; file.click(); };
+
+async function upload(f){
+  drop.querySelector("strong").textContent = `Adding ${f.name}…`;
+  try {
+    const r = await fetch("/api/upload", {method:"POST", headers:{"X-Filename":encodeURIComponent(f.name)}, body:f});
+    const j = await r.json();
+    if (!r.ok || j.error) throw new Error(j.error);
+    S.clip = j; S.lines = [];
+  } catch (e) { alert(e.message || "That file couldn't be added."); }
+  drop.querySelector("strong").textContent = "Drop a video or audio file here";
+  renderClip(); renderLines(); refresh();
+}
+function fmtDur(s){ const m = Math.floor(s/60), r = Math.round(s%60); return m ? `${m} min ${r} s` : `${r} seconds`; }
+function renderClip(){
+  const c = S.clip;
+  drop.hidden = !!c; $("#clipbox").hidden = !c;
+  if (!c) return;
+  $("#clipname").textContent = c.clip;
+  $("#clipinfo").textContent = `${fmtDur(c.duration)}${c.has_video ? ", video" : ", audio only"}`;
+  $("#clipmedia").innerHTML = c.has_video ? `<video src="${c.url}" poster="${c.poster||""}" controls preload="metadata"></video>`
+                                          : `<audio src="${c.url}" controls></audio>`;
+  if (c.duration > 180) $("#clipinfo").textContent += ". Long clips take a while: about a minute of work per 5 seconds.";
+}
+
+// ---------- cast
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  S.mode = b.dataset.mode;
+  if (S.mode === "one") { S.cast = S.cast.slice(0,1); S.active = 0; }
+  else if (S.cast.length < 2) S.cast.push({character:null, mood:"neutral", room:null});
+  renderCast(); renderLines(); refresh();
+});
+document.querySelectorAll("[data-layout]").forEach(b => b.onclick = () => { S.layout = b.dataset.layout; renderCast(); refresh(); });
+function press(sel, attr, val){ document.querySelectorAll(sel).forEach(b => b.setAttribute("aria-pressed", b.dataset[attr] === val)); }
+
+function renderCast(){
+  press("[data-mode]", "mode", S.mode); press("[data-layout]", "layout", S.layout);
+  $("#layoutseg").hidden = S.mode !== "group";
+  $("#casthint").textContent = S.mode === "one" ? "Pick a character from the cards below."
+    : "Click a person's card, then pick their character below. Up to five people.";
+  const box = $("#cast");
+  box.innerHTML = "";
+  S.cast.forEach((p, i) => {
+    const ch = p.character && charById(p.character);
+    const el = document.createElement("div");
+    el.className = "slot"; el.tabIndex = 0; el.style.setProperty("--pc", COLORS[i]);
+    el.setAttribute("aria-current", i === S.active);
+    el.setAttribute("aria-label", `Person ${i+1}`);
+    el.innerHTML = `<div class="pic" style="${ch && ch.thumb ? `background-image:url(${ch.thumb})` : ""}">${ch ? (ch.thumb ? "" : esc(ch.name)) : "Pick a character below"}</div>
+      <div class="nm">${S.mode === "group" ? `Person ${i+1}: ` : ""}${ch ? esc(ch.name) : "Nobody yet"}</div>
+      <select aria-label="Mood">${S.cat.moods.map(m => `<option value="${m}" ${m === p.mood ? "selected" : ""}>${MOOD_NAMES[m]||m}</option>`).join("")}</select>
+      ${S.mode === "group" && S.cast.length > 2 ? `<button class="x" aria-label="Remove person ${i+1}">×</button>` : ""}`;
+    el.onclick = e => { if (e.target.tagName === "SELECT" || e.target.classList.contains("x")) return; S.active = i; renderCast(); renderGrid(); renderRooms(); };
+    el.onkeydown = e => { if (e.key === "Enter" && e.target === el) el.click(); };
+    el.querySelector("select").onchange = e => { p.mood = e.target.value; refresh(); };
+    const x = el.querySelector(".x");
+    if (x) x.onclick = () => { S.cast.splice(i,1); S.lines.forEach(l => { if (l.who === i) l.who = 0; else if (l.who > i) l.who--; });
+      S.active = Math.min(S.active, S.cast.length-1); renderCast(); renderLines(); renderGrid(); refresh(); };
+    box.appendChild(el);
+  });
+  if (S.mode === "group" && S.cast.length < 5) {
+    const add = document.createElement("button");
+    add.className = "addslot"; add.textContent = "+ Add a person";
+    add.onclick = () => { S.cast.push({character:null, mood:"neutral", room:null}); S.active = S.cast.length-1; renderCast(); renderLines(); renderGrid(); refresh(); };
+    box.appendChild(add);
+  }
+  $("#roomtitle").textContent = S.mode === "group" && S.layout === "closeups" ? `Room for person ${S.active+1}` : "Room";
+}
+function renderGrid(){
+  const q = $("#search").value.trim().toLowerCase();
+  const sel = S.cast[S.active].character;
+  $("#grid").innerHTML = S.cat.characters.filter(c => !q || c.name.toLowerCase().includes(q)).map(c =>
+    `<button class="card" data-id="${c.id}" aria-pressed="${c.id === sel}">${c.thumb ? `<img src="${c.thumb}" alt="" loading="lazy">` : `<div class="noimg"></div>`}<span>${esc(c.name)}</span></button>`).join("");
+}
+$("#search").oninput = renderGrid;
+$("#grid").onclick = e => {
+  const b = e.target.closest(".card"); if (!b) return;
+  S.cast[S.active].character = b.dataset.id;
+  if (S.mode === "group") { const nxt = S.cast.findIndex(p => !p.character); if (nxt >= 0) S.active = nxt; }
+  renderCast(); renderGrid(); renderRooms(); refresh();
+};
+function currentRoom(){ return S.mode === "group" && S.layout === "closeups" ? S.cast[S.active].room : (S.mode === "one" ? S.cast[0].room : S.room); }
+function renderRooms(){
+  const cur = currentRoom();
+  const lead = S.cast[S.mode === "group" && S.layout === "closeups" ? S.active : 0].character;
+  const own = lead && charById(lead);
+  $("#rooms").innerHTML = `<button class="card" data-room="" aria-pressed="${!cur}"><div class="own">${own ? `${esc(own.name)}'s own room` : "The character's own room"}</div><span>Their own room</span></button>` +
+    S.cat.rooms.map(r => `<button class="card" data-room="${r.id}" aria-pressed="${r.id === cur}"><img src="${r.thumb}" alt="" loading="lazy"><span>${esc(r.name)}</span></button>`).join("");
+}
+$("#rooms").onclick = e => {
+  const b = e.target.closest(".card"); if (!b) return;
+  const v = b.dataset.room || null;
+  if (S.mode === "group" && S.layout === "closeups") S.cast[S.active].room = v;
+  else if (S.mode === "one") S.cast[0].room = v; else S.room = v;
+  renderRooms(); refresh();
+};
+
+// ---------- lines
+$("#transcribe").onclick = async () => {
+  if (S.lines.length && !confirm("Replace the lines below with a fresh transcript?")) return;
+  const b = $("#transcribe"); b.disabled = true;
+  try {
+    let j = await api("/api/transcribe", {clip:S.clip.clip});
+    while (j.status === "running") {
+      b.textContent = `${j.stage} ${Math.round(j.progress*100)}%`;
+      await new Promise(r => setTimeout(r, 900));
+      j = await api(`/api/job/${j.id}`);
+    }
+    if (j.status !== "done") throw new Error(j.error);
+    S.lines = j.result.lines.map(l => ({...l, who: S.mode === "group" ? Math.min(l.who, S.cast.length-1) : 0}));
+    renderLines();
+  } catch (e) { alert(e.message); }
+  b.textContent = "Write down what's said"; b.disabled = !S.clip; refresh();
+};
+$("#addline").onclick = () => {
+  const last = S.lines[S.lines.length-1];
+  const st = last ? last.end : 0;
+  S.lines.push({start:st, end:+(st+2).toFixed(2), text:"", who:0}); renderLines();
+  $("#lines").lastElementChild.querySelector("textarea").focus();
+};
+function renderLines(){
+  const box = $("#lines");
+  $("#lineshint").textContent = S.mode === "group"
+    ? "Tap the coloured circle for whoever says each line. That decides who talks when. Fix any words and the captions follow."
+    : "Optional for one person: the captions come from these lines. Without them, captions are written automatically.";
+  box.innerHTML = S.lines.map((l, i) => `<div class="ln" style="--lc:${S.mode === "group" ? COLORS[l.who] : "#fff"}" data-i="${i}">
+    <div class="t"><input value="${l.start}" data-k="start" aria-label="Starts at (seconds)">–<input value="${l.end}" data-k="end" aria-label="Ends at (seconds)"></div>
+    <textarea rows="1" aria-label="Line ${i+1}">${esc(l.text)}</textarea>
+    <div class="who">${S.mode === "group" ? S.cast.map((p, k) => `<button style="--pc:${COLORS[k]}" data-who="${k}" aria-pressed="${l.who === k}" aria-label="Said by person ${k+1}">${k+1}</button>`).join("") : ""}<button class="del" aria-label="Delete line">×</button></div></div>`).join("");
+  $("#transcribe").disabled = !S.clip || !S.cat.can_transcribe;
+  if (!S.cat.can_transcribe) $("#transcribe").title = "Automatic transcripts aren't installed. Add lines by hand.";
+}
+$("#lines").addEventListener("input", e => {
+  const row = e.target.closest(".ln"); if (!row) return;
+  const l = S.lines[+row.dataset.i];
+  if (e.target.tagName === "TEXTAREA") l.text = e.target.value;
+  else { const v = parseFloat(e.target.value); if (!isNaN(v)) l[e.target.dataset.k] = v; }
+  refresh();
+});
+$("#lines").addEventListener("click", e => {
+  const row = e.target.closest(".ln"); if (!row) return;
+  const i = +row.dataset.i;
+  if (e.target.dataset.who !== undefined) { S.lines[i].who = +e.target.dataset.who; renderLines(); refresh(); }
+  if (e.target.classList.contains("del")) { S.lines.splice(i,1); renderLines(); refresh(); }
+});
+
+// ---------- look
+document.querySelectorAll("[data-shape]").forEach(b => b.onclick = () => { S.shape = b.dataset.shape; press("[data-shape]","shape",S.shape); refresh(); });
+document.querySelectorAll("[data-cam]").forEach(b => b.onclick = () => { S.cam = b.dataset.cam; press("[data-cam]","cam",S.cam); refresh(); });
+document.querySelectorAll("[data-moods]").forEach(b => b.onclick = () => { S.moods = b.dataset.moods; press("[data-moods]","moods",S.moods); refresh(); });
+["#captions","#cappos","#fast"].forEach(s => $(s).onchange = refresh);
+
+// ---------- summary + make
+function problems(){
+  const out = [];
+  if (!S.clip) out.push("Add a clip in step 1.");
+  if (S.cast.some(p => !p.character)) out.push(S.mode === "group" ? "Give every person a character in step 2." : "Pick a character in step 2.");
+  if (S.mode === "group") {
+    if (!S.lines.length) out.push("Write down what's said in step 3, so the studio knows who talks when.");
+    else S.cast.forEach((p, i) => { if (!S.lines.some(l => l.who === i)) out.push(`Person ${i+1} has no lines yet. Tap their circle on a line in step 3.`); });
+  }
+  return out;
+}
+function refresh(){
+  const shapeN = {landscape:"Landscape", vertical:"Vertical", square:"Square"}[S.shape];
+  const who = S.cast.map(p => p.character ? charById(p.character).name : "?").join(", ");
+  const room = S.mode === "group" && S.layout === "closeups" ? "Each their own" : (currentRoom() ? roomName(currentRoom()) : "Their own");
+  $("#summary").innerHTML = [["Clip", S.clip ? S.clip.clip : "None yet"], [S.mode === "group" ? "People" : "Character", who],
+    ["Room", room], ["Shape", shapeN + ($("#fast").checked ? ", quick preview" : "")],
+    ["Captions", $("#captions").checked ? (S.lines.length ? "From your lines" : "Automatic") : "Off"]]
+    .map(([k,v]) => `<li><span>${k}</span><b>${esc(v)}</b></li>`).join("");
+  const p = problems();
+  const busy = S.job && S.job.status === "running";
+  $("#make").disabled = p.length > 0 || busy;
+  $("#whynot").textContent = busy ? "" : (p[0] || (S.clip ? `Roughly ${Math.max(1, Math.round(S.clip.duration * ($("#fast").checked ? 10 : 20) * (S.mode === "group" ? 1.5 : 1) / 60))} min on a typical PC.` : ""));
+}
+$("#make").onclick = async () => {
+  $("#error").hidden = true; $("#result").hidden = true;
+  const body = {clip:S.clip.clip, cast:S.cast, layout:S.layout, room:S.room, shape:S.shape, camera:S.cam, moods:S.moods,
+    fast:$("#fast").checked, captions:$("#captions").checked, caption_pos:$("#cappos").value,
+    lines:S.lines.filter(l => l.text.trim())};
+  try { S.job = await api("/api/make", body); } catch (e) { showError(e.message); return; }
+  $("#progress").hidden = false; refresh(); poll();
+};
+async function poll(){
+  let j;
+  try { j = await api(`/api/job/${S.job.id}`); } catch (e) { showError(e.message); S.job = null; $("#progress").hidden = true; refresh(); return; }
+  S.job = j;
+  $("#barfill").style.width = `${Math.round(j.progress*100)}%`;
+  $("#stage").textContent = `${j.stage}… ${Math.round(j.progress*100)}%`;
+  const left = j.progress > 0.22 ? Math.round(j.elapsed / j.progress * (1 - j.progress)) : null;
+  $("#eta").textContent = left !== null ? `About ${left > 90 ? Math.round(left/60) + " min" : left + " s"} left` : `${j.elapsed} s so far`;
+  $("#log").textContent = j.log.slice(-4).join("\n");
+  if (j.status === "running") return setTimeout(poll, 1000);
+  $("#progress").hidden = true;
+  if (j.status === "done") {
+    S.last = j.result; $("#result").hidden = false;
+    $("#outvid").src = j.result.video; $("#download").href = j.result.video; $("#download").setAttribute("download", j.result.name);
+    loadRecent();
+  } else if (j.status === "error") showError(j.error);
+  refresh();
+}
+$("#cancel").onclick = () => S.job && api("/api/cancel", {id:S.job.id}).catch(() => {});
+$("#reveal").onclick = () => S.last && api("/api/reveal", {name:S.last.name}).catch(() => {});
+function showError(m){ $("#error").hidden = false; $("#error").textContent = m; }
+
+async function loadRecent(){
+  const c = await api("/api/catalog");
+  $("#recentbox").hidden = !c.videos.length;
+  $("#recent").innerHTML = c.videos.map(v => `<a href="${v.video}" target="_blank">${esc(v.name)}</a>`).join("");
+}
+
+(async () => {
+  try { S.cat = await api("/api/catalog"); }
+  catch (e) { document.body.insertAdjacentHTML("afterbegin", `<div class="err" style="margin:20px">${esc(e.message)}</div>`); return; }
+  renderClip(); renderCast(); renderGrid(); renderRooms(); renderLines(); refresh(); loadRecent();
+})();
+</script>
+</body>
+</html>

@@ -124,3 +124,23 @@ below).
 ## Support
 <!-- add your tip link here, e.g. Ko-fi / Buy Me a Coffee / GitHub Sponsors -->
 If you build on this, a tip helps keep it going: **[tip link coming soon]**
+
+## Cartoon Studio (point-and-click)
+
+`python studio.py` (or double-click `Cartoon Studio.bat` / `Cartoon Studio.command`) opens a page in your
+browser, served only on this computer (127.0.0.1). It has four steps:
+
+1. Drop in a clip.
+2. Pick one person or a conversation of 2 to 5 people. Each person gets a character card, a mood and a
+   room. A conversation can be everyone in one room, or cut to whoever is talking.
+3. Transcribe the clip with faster-whisper and fix any words. In a conversation, tap who says each line.
+   There is a first guess from voice pitch.
+4. Pick a shape, the camera and quick-preview mode, then make the video. It plays in the page.
+
+Work files go to `studio_work/` (`clips/`, `videos/`, and `jobs/` with each render's scene.json, srt and
+command line).
+
+- `tools/make_thumbs.py` draws the picture cards in `ui/thumbs/`. Run it after adding characters.
+- `tools/studio_catalog.py` lists the rooms the page offers.
+- `tools/build_windows_package.py` builds `dist/CartoonStudio-Windows.zip`: the app, an embedded
+  Python 3.12 with every package, and Rhubarb. Nothing needs installing on the PC.
