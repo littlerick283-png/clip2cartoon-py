@@ -1,0 +1,60 @@
+{
+ "name": "harlem_pastor",
+ "face": "oval",
+ "skin": "#7a4e34",
+ "hair": "balding",
+ "hair_color": "#c9c4bc",
+ "brow_color": "#cfcac2",
+ "glasses": "round",
+ "facial_hair": "boxed",
+ "beard_color": "#d8d4cc",
+ "outfit": "suit",
+ "outfit_color": "#5a1f2c",
+ "shirt_color": "#141418",
+ "tie": false,
+ "rest_mouth": "flat",
+ "wrinkles": true,
+ "build": 1.15,
+ "extras": [
+  {
+   "shape": "box",
+   "anchor": "neck",
+   "offset": [
+    0,
+    86
+   ],
+   "size": [
+    58,
+    24
+   ],
+   "color": "#f6f6f2"
+  },
+  {
+   "shape": "box",
+   "anchor": "chest_left",
+   "offset": [
+    -6,
+    34
+   ],
+   "size": [
+    20,
+    80
+   ],
+   "color": "#e0b840"
+  },
+  {
+   "shape": "box",
+   "anchor": "chest_left",
+   "offset": [
+    -6,
+    14
+   ],
+   "size": [
+    52,
+    18
+   ],
+   "color": "#e0b840"
+  }
+ ],
+ "background": "study"
+}
