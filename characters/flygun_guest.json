@@ -1,0 +1,76 @@
+{
+ "face": "round",
+ "skin": "#5a3a28",
+ "hair": "buzz",
+ "hair_color": "#1a1412",
+ "brow_color": "#1a1412",
+ "glasses": "round",
+ "facial_hair": "boxed",
+ "beard_color": "#1e1814",
+ "beard_size": 1.0,
+ "outfit": "hoodie",
+ "outfit_color": "#1c1c20",
+ "build": 1.3,
+ "rest_mouth": "smile",
+ "extras": [
+  {
+   "shape": "ellipse",
+   "anchor": "ear_left",
+   "offset": [
+    -8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#2a2a2e",
+   "layer": "top"
+  },
+  {
+   "shape": "ellipse",
+   "anchor": "ear_right",
+   "offset": [
+    8,
+    10
+   ],
+   "size": [
+    64,
+    96
+   ],
+   "color": "#2a2a2e",
+   "layer": "top"
+  },
+  {
+   "shape": "line",
+   "anchor": "head_top",
+   "points": [
+    [
+     -150,
+     60
+    ],
+    [
+     -110,
+     -10
+    ],
+    [
+     0,
+     -38
+    ],
+    [
+     110,
+     -10
+    ],
+    [
+     150,
+     60
+    ]
+   ],
+   "color": "#2a2a2e",
+   "width": 18,
+   "layer": "top"
+  }
+ ],
+ "background": "curtain",
+ "name": "flygun_guest"
+}
