@@ -1,0 +1,19 @@
+{
+ "name": "image_consultant",
+ "face": "long",
+ "skin": "#5c3a28",
+ "hair": "none",
+ "brow_color": "#1a1210",
+ "glasses": "round",
+ "facial_hair": "none",
+ "outfit": "suit",
+ "outfit_color": "#1e2230",
+ "shirt_color": "#f4f4f2",
+ "tie": true,
+ "tie_color": "#2a2c34",
+ "build": 1.05,
+ "rest_mouth": "flat",
+ "background": "studio",
+ "bg_color": "#16181e",
+ "bg_color2": "#5c6272"
+}
